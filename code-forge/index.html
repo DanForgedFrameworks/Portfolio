@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Forge Festive Edition</title>
+<meta name="description" content="Learn a little HTML and CSS in three short festive exercises: learn the words, check you've got them, then write the code. By Forged Frameworks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a solid green header band carries the fairy lights and the snow; the workbench sits below,
+   so nothing festive ever moves across code or lesson text.
+   Forged Frameworks type; bold festive palette: solid green, solid red, white, a gold star.
+   --copper names are kept from the private Code Forge so its engine CSS carries over: --copper-hot is
+   the red FILL of buttons, --accent-text is red used AS TEXT on the page, --btn-edge outlines buttons.
+   Dark version: plain red reaches only 2.8:1 on the dark page, so red buttons get a light-red edge and
+   red text becomes light red (6:1). Controls use --ctl-line, which passes 3:1 in both versions. */
+:root {
+  --paper: #ffffff; --paper-warm: #f4f7f5; --card: #ffffff;
+  --ink: #1a1a1a; --ink-muted: #4a4a4a; --line: #c9d6ce;
+  --ctl-line: #0a5c32; --ctl-ink: #0a5c32;
+  --copper: #c8102e; --copper-hot: #c8102e; --copper-deep: #a00d25; --on-copper: #ffffff;
+  --btn-edge: #c8102e; --accent-text: #c8102e;
+  --pine: #0a5c32; --on-pine: #ffffff; --on-pine-muted: #ffffff; --gold: #ffd23f;
+  --ok: #1f6b4a; --ok-bg: #e3f1e8; --bad: #9b1c1c; --bad-bg: #fbe4e4; --bad-line: #f6d3d3;
+  --code-bg: #ffffff; --code-gutter: #f4f7f5; --code-num: #56655d; --code-ink: #1a1a1a;
+  --c-sel: #a00d25; --c-prop: #0a5c32; --c-val: #8a5a00; --c-punct: #5a625d; --c-str: #a00d25; --c-com: #6b7d72;
+  --focus: #c8102e;
+  --head: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0c2417; --paper-warm: #1b4a31; --card: #143a26;
+  --ink: #ffffff; --ink-muted: #d6e6dc; --line: #2f6146;
+  --ctl-line: #7fb894; --ctl-ink: #ffffff;
+  --copper: #ff6b7d; --copper-hot: #c8102e; --copper-deep: #a00d25; --on-copper: #ffffff;
+  --btn-edge: #ff6b7d; --accent-text: #ff6b7d;
+  --pine: #0a5c32; --on-pine: #ffffff; --on-pine-muted: #ffffff; --gold: #ffd23f;
+  --ok: #7fd1a8; --ok-bg: #123524; --bad: #ffb3b3; --bad-bg: #3d1a1d; --bad-line: #4d2226;
+  --code-bg: #0f2c1c; --code-gutter: #143a26; --code-num: #9fb8aa; --code-ink: #ffffff;
+  --c-sel: #ff8a9a; --c-prop: #6fd3b0; --c-val: #ffd23f; --c-punct: #b5c9bd; --c-str: #ffb3be; --c-com: #9fb8aa;
+  --focus: #ffd23f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #0c2417; --paper-warm: #1b4a31; --card: #143a26;
+  --ink: #ffffff; --ink-muted: #d6e6dc; --line: #2f6146;
+  --ctl-line: #7fb894; --ctl-ink: #ffffff;
+  --copper: #ff6b7d; --copper-hot: #c8102e; --copper-deep: #a00d25; --on-copper: #ffffff;
+  --btn-edge: #ff6b7d; --accent-text: #ff6b7d;
+  --pine: #0a5c32; --on-pine: #ffffff; --on-pine-muted: #ffffff; --gold: #ffd23f;
+  --ok: #7fd1a8; --ok-bg: #123524; --bad: #ffb3b3; --bad-bg: #3d1a1d; --bad-line: #4d2226;
+  --code-bg: #0f2c1c; --code-gutter: #143a26; --code-num: #9fb8aa; --code-ink: #ffffff;
+  --c-sel: #ff8a9a; --c-prop: #6fd3b0; --c-val: #ffd23f; --c-punct: #b5c9bd; --c-str: #ffb3be; --c-com: #9fb8aa;
+  --focus: #ffd23f; color-scheme: dark }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { -webkit-text-size-adjust: 100% }
+body { background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6; margin: 0 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px }
+h1, h2 { font-family: var(--head); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1 }
+h2 { font-size: 1.1rem }
+p { margin: 0 }
+a { color: var(--accent-text) }
+.label { font: 600 12px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted) }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px }
+button, select { font: inherit; color: inherit }
+
+/* Festive header band: lights along the top, snow behind the title, never over the workbench. */
+.band { position: relative; overflow: hidden; background: var(--pine); color: var(--on-pine); padding-top: env(safe-area-inset-top, 0px); border-bottom: 5px solid #c8102e }
+.band-in { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 4px 18px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between }
+.band .titles { display: grid; gap: 8px; padding-bottom: 4px }
+.band h1 .star { color: var(--gold) }
+.band .label { color: var(--on-pine-muted) }
+.band h1 { color: var(--on-pine) }
+.band .lede { color: var(--on-pine-muted); max-width: 52ch; font-size: .98rem }
+.band :focus-visible { outline-color: var(--gold) }
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  /* Snow stays clear of the words: on phones it falls only among the lights; wider, only to the right of the text. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 30px, transparent 44px); mask-image: linear-gradient(to bottom, #000 0, #000 30px, transparent 44px) }
+@media (min-width: 760px) { #snow {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 50%, #000 62%); mask-image: linear-gradient(to right, transparent 0, transparent 50%, #000 62%) } }
+@media (min-width: 1240px) { #snow {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 52%, #000 60%); mask-image: linear-gradient(to right, transparent 0, transparent 52%, #000 60%) } }
+.lights { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 4px; max-width: 1240px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); height: 30px; align-items: start }
+.lights::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: #063d21 }
+.lights i { position: relative; top: 7px; width: 10px; height: 14px; border-radius: 50% 50% 45% 45%; background: var(--c, #ffd23f); box-shadow: 0 0 8px var(--c, #ffd23f); flex: none }
+.lights i::before { content: ""; position: absolute; left: 3px; top: -3px; width: 4px; height: 4px; background: #063d21; border-radius: 1px }
+.lights i:nth-child(3n+1) { --c: #ffd23f } .lights i:nth-child(3n+2) { --c: #ff4d5e } .lights i:nth-child(3n) { --c: #ffffff }
+.lights i:nth-child(n+13) { display: none }
+@media (min-width: 640px) { .lights i:nth-child(n+13) { display: block } .lights i:nth-child(n+21) { display: none } }
+@media (min-width: 1000px) { .lights i:nth-child(n+21) { display: block } }
+@keyframes twinkle { 0%, 100% { opacity: 1 } 50% { opacity: .45 } }
+html.moving .lights i { animation: twinkle 2.4s ease-in-out infinite }
+html.moving .lights i:nth-child(2n) { animation-delay: .8s } html.moving .lights i:nth-child(3n) { animation-delay: 1.6s }
+.band-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.snowbtn { border: 2px solid var(--gold); background: transparent; color: var(--on-pine); border-radius: 999px; min-height: 44px; padding: 6px 16px; cursor: pointer }
+.snowbtn[aria-pressed="true"] { background: var(--gold); color: #1a1408; font-weight: 700 }
+
+.topbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between }
+.topbar .bar { min-width: 0; max-width: 100% }
+#exPick { width: 100%; text-overflow: ellipsis }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.btn { border: 2px solid var(--btn-edge); background: var(--copper-hot); color: var(--on-copper); border-radius: 6px; min-height: 44px; padding: 6px 14px; cursor: pointer; font-weight: 700 }
+.btn:hover { background: var(--copper-deep) }
+.btn.quiet { background: transparent; color: var(--ctl-ink); border-color: var(--ctl-line); font-weight: 400 }
+.btn.quiet:hover { border-color: var(--copper) }
+select { min-height: 44px; padding: 6px 10px; border: 2px solid var(--ctl-line); border-radius: 6px; background: var(--card); max-width: 100% }
+.saved { font-size: .9rem; color: var(--ink-muted) }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr) } }
+.col { display: grid; gap: 14px; min-width: 0 }
+.panel { display: grid; gap: 8px; min-width: 0 }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
+.keys { font-size: .85rem; color: var(--ink-muted) }
+kbd { font-family: var(--mono); font-size: .85em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--card) }
+
+.problems { border-radius: 8px; padding: 10px 14px; display: grid; gap: 6px; font-size: .95rem }
+.problems.ok { background: var(--ok-bg); color: var(--ok) }
+.problems.bad { background: var(--bad-bg); color: var(--bad) }
+.problems ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px }
+.problems button.goto { background: none; border: 0; padding: 0; color: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; min-height: 24px }
+
+.preview-box { background: var(--paper-warm); border: 1px solid var(--line); border-radius: 10px; padding: 10px }
+iframe { display: block; width: 100%; height: 260px; border: 1px solid var(--line); border-radius: 6px; background: #fff; resize: vertical }
+
+.task { background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px }
+.task ol { margin: 0; padding-left: 1.4em; display: grid; gap: 8px }
+.task ol li::marker { font-weight: 700; color: var(--accent-text) }
+.results { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px }
+.results li { border-radius: 6px; padding: 6px 10px; font-size: .95rem }
+.results li.pass { background: var(--ok-bg); color: var(--ok) }
+.results li.fail { background: var(--paper-warm) }
+.confirm { background: var(--paper-warm); border-radius: 8px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.small { font-size: .9rem }
+.muted { color: var(--ink-muted) }
+
+.stages { display: flex; flex-wrap: wrap; gap: 8px }
+.stages button { border: 2px solid var(--ctl-line); color: var(--ctl-ink); background: var(--card); border-radius: 999px; min-height: 44px; padding: 6px 16px; cursor: pointer }
+.stages button[aria-pressed="true"] { background: var(--copper-hot); border-color: var(--btn-edge); color: var(--on-copper); font-weight: 700 }
+.stages button .tick { color: var(--ok); font-weight: 700 }
+.stages button[aria-pressed="true"] .tick { color: inherit }
+.lesson { max-width: 760px; display: grid; gap: 16px }
+.lesson .count { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted) }
+.lesson h2 { font-size: 1.5rem }
+.lesson p { max-width: 65ch }
+.snippet { font-family: var(--mono); font-size: 15px; line-height: 1.7; background: var(--code-bg); border: 2px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 0; white-space: pre-wrap; overflow-x: auto }
+.snippet .s { color: var(--c-sel); font-weight: 600 } .snippet .p { color: var(--c-prop) } .snippet .v { color: var(--c-val) } .snippet .u { color: var(--c-punct) } .snippet .q { color: var(--c-str) }
+.demo { background: var(--paper-warm); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 12px }
+.demo iframe { height: 240px; resize: none }
+.ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.ctl .name { font-size: .9rem; font-weight: 700; min-width: 9em }
+.ctl button, .qopts button { border: 2px solid var(--ctl-line); background: var(--card); border-radius: 6px; min-height: 44px; padding: 4px 12px; cursor: pointer; font-family: var(--mono); font-size: .9rem }
+.ctl button[aria-pressed="true"] { background: var(--copper-hot); border-color: var(--btn-edge); color: var(--on-copper); font-weight: 700 }
+.terms { margin: 0; display: grid; gap: 6px }
+.terms dt { font-weight: 700; font-family: var(--mono); color: var(--c-sel) }
+.terms dd { margin: 0 0 6px }
+.nav { display: flex; flex-wrap: wrap; gap: 8px }
+.q { background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px }
+.qopts { display: flex; flex-wrap: wrap; gap: 8px }
+.qopts button { font-family: var(--font); font-size: 1rem }
+.qopts button.right { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700 }
+.qopts button.wrong { border-color: var(--ctl-line); color: var(--ink-muted); text-decoration: line-through }
+.why { border-radius: 8px; padding: 8px 12px }
+.why.ok { background: var(--ok-bg); color: var(--ok) }
+.why.no { background: var(--paper-warm) }
+footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: .9rem; color: var(--ink-muted) }
+
+/* CodeMirror 5 base styles, inlined */
+.CodeMirror{font-family:var(--mono);font-size:15px;line-height:1.7;height:440px;color:var(--code-ink);background:var(--code-bg);direction:ltr;position:relative;overflow:hidden;border:2px solid var(--line);border-radius:8px}
+.CodeMirror-focused{border-color:var(--copper)}
+.CodeMirror-lines{padding:6px 0;cursor:text;min-height:1px}
+.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like{padding:0 8px;border-radius:0;border-width:0;background:transparent;font-family:inherit;font-size:inherit;margin:0;white-space:pre;word-wrap:normal;line-height:inherit;color:inherit;z-index:2;position:relative;overflow:visible;-webkit-tap-highlight-color:transparent;font-variant-ligatures:contextual}
+.CodeMirror-wrap pre.CodeMirror-line,.CodeMirror-wrap pre.CodeMirror-line-like{word-wrap:break-word;white-space:pre-wrap;word-break:normal}
+.CodeMirror-scrollbar-filler,.CodeMirror-gutter-filler{background:var(--code-bg)}
+.CodeMirror-gutters{border-right:1px solid var(--line);background:var(--code-gutter);white-space:nowrap;position:absolute;left:0;top:0;min-height:100%;z-index:3}
+.CodeMirror-linenumber{padding:0 6px 0 8px;min-width:24px;text-align:right;color:var(--code-num);white-space:nowrap}
+.CodeMirror-cursor{border-left:2px solid var(--copper);border-right:none;width:0;position:absolute;pointer-events:none}
+.CodeMirror-scroll{overflow:scroll!important;margin-bottom:-50px;margin-right:-50px;padding-bottom:50px;height:100%;outline:none;position:relative;z-index:0}
+.CodeMirror-sizer{position:relative;border-right:50px solid transparent}
+.CodeMirror-vscrollbar,.CodeMirror-hscrollbar,.CodeMirror-scrollbar-filler,.CodeMirror-gutter-filler{position:absolute;z-index:6;display:none;outline:none}
+.CodeMirror-vscrollbar{right:0;top:0;overflow-x:hidden;overflow-y:scroll}
+.CodeMirror-hscrollbar{bottom:0;left:0;overflow-y:hidden;overflow-x:scroll}
+.CodeMirror-scrollbar-filler{right:0;bottom:0}
+.CodeMirror-gutter-filler{left:0;bottom:0}
+.CodeMirror-gutter{white-space:normal;height:100%;display:inline-block;vertical-align:top;margin-bottom:-50px}
+.CodeMirror-gutter-wrapper{position:absolute;z-index:4;background:none!important;border:none!important}
+.CodeMirror-gutter-background{position:absolute;top:0;bottom:0;z-index:4}
+.CodeMirror-gutter-elt{position:absolute;cursor:default;z-index:4}
+.CodeMirror-linebackground{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0}
+.CodeMirror-linewidget{position:relative;z-index:2;padding:.1px}
+.CodeMirror-code{outline:none}
+.CodeMirror-scroll,.CodeMirror-sizer,.CodeMirror-gutter,.CodeMirror-gutters,.CodeMirror-linenumber{box-sizing:content-box}
+.CodeMirror-measure{position:absolute;width:100%;height:0;overflow:hidden;visibility:hidden}
+.CodeMirror-measure pre{position:static}
+div.CodeMirror-cursors{visibility:hidden;position:relative;z-index:3}
+.CodeMirror-focused div.CodeMirror-cursors{visibility:visible}
+.CodeMirror-selected{background:var(--paper-warm)}
+.CodeMirror-focused .CodeMirror-selected{background:var(--line)}
+.CodeMirror-line::selection,.CodeMirror-line>span::selection,.CodeMirror-line>span>span::selection{background:var(--line)}
+.CodeMirror-code div[contenteditable],.CodeMirror div.CodeMirror-code{outline:none}
+.cm-tab{display:inline-block;text-decoration:inherit}
+.cm-tag,.cm-qualifier,.cm-builtin{color:var(--c-sel);font-weight:600}
+.cm-attribute,.cm-property{color:var(--c-prop)}
+.cm-atom,.cm-number,.cm-keyword,.cm-variable-2,.cm-variable-3,.cm-def{color:var(--c-val)}
+.cm-string,.cm-string-2{color:var(--c-str)}
+.cm-bracket,.cm-meta{color:var(--c-punct)}
+.cm-comment{color:var(--c-com);font-style:italic}
+.cm-error{color:var(--bad);text-decoration:underline wavy}
+.cm-badline{background:var(--bad-line)}
+@media (prefers-reduced-motion: no-preference) { .btn, .CodeMirror { transition: border-color .15s, background-color .15s } }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="band-in">
+    <div class="titles">
+      <div class="label">Forged Frameworks · Festive edition</div>
+      <h1>Code Forge <span class="star" aria-hidden="true">&#9733;</span></h1>
+      <p class="lede">Learn a little HTML and CSS in three short exercises. For each one: learn the words, check you've got them, then write the code yourself.</p>
+    </div>
+    <div class="band-tools">
+      <button class="snowbtn" id="snowBtn" type="button" aria-pressed="true">Snow: on</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="topbar">
+    <div class="bar">
+      <label class="sr-only" for="exPick">Exercise</label>
+      <select id="exPick"></select>
+    </div>
+    <span class="saved" id="saved" aria-live="polite">Your work saves in this browser.</span>
+  </div>
+
+  <nav class="stages" id="stages" aria-label="Parts of this exercise" hidden>
+    <button type="button" data-stage="learn" aria-pressed="true">1. Learn</button>
+    <button type="button" data-stage="check" aria-pressed="false">2. Check you've got it</button>
+    <button type="button" data-stage="do" aria-pressed="false">3. Write the code</button>
+  </nav>
+
+  <section class="lesson" id="learn" aria-live="polite" hidden></section>
+  <section class="lesson" id="quiz" hidden></section>
+
+  <div class="bench" id="doStage">
+    <div class="col">
+      <section class="panel" aria-labelledby="codeH">
+        <div class="panel-head">
+          <h2 id="codeH">Your code</h2>
+          <div class="bar">
+            <button class="btn quiet" id="tidy" type="button">Tidy indents</button>
+            <button class="btn quiet" id="reset" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="confirm" id="confirm" hidden>
+          <span>Bring back the starting code? Your changes will go.</span>
+          <button class="btn" id="resetYes" type="button">Yes, reset</button>
+          <button class="btn quiet" id="resetNo" type="button">Keep mine</button>
+        </div>
+        <textarea id="code" aria-label="Your code"></textarea>
+        <p class="keys"><kbd>Tab</kbd> indents. To leave the code box with the keyboard, press <kbd>Esc</kbd> then <kbd>Tab</kbd>.</p>
+      </section>
+      <section class="panel" aria-labelledby="probH">
+        <h2 id="probH">Problems the browser will skip</h2>
+        <div class="problems ok" id="problems" aria-live="polite">Checking…</div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" aria-labelledby="prevH">
+        <h2 id="prevH">What it looks like</h2>
+        <div class="preview-box"><iframe id="preview" title="Live result of your code" sandbox="allow-same-origin"></iframe></div>
+      </section>
+      <section class="task" aria-labelledby="taskH">
+        <h2 id="taskH">The task</h2>
+        <p id="intro" class="small muted"></p>
+        <ol id="steps"></ol>
+        <div class="bar">
+          <button class="btn" id="check" type="button">Check my work</button>
+        </div>
+        <ul class="results" id="results" aria-live="polite"></ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>Made by <a href="../">Forged Frameworks</a>: accessible, well-built digital learning.</p>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script>
+// ---------- snow and twinkling lights ----------
+// Motion runs only when the visitor's device allows it AND the Snow switch is on.
+// The switch shares the Forged Frameworks site's Motion setting (localStorage 'ff-bg-off' = '1' means off).
+(() => {
+  const KEY = "ff-bg-off";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const btn = document.getElementById("snowBtn");
+  const canvas = document.getElementById("snow");
+  const ctx = canvas.getContext("2d");
+  let flakes = [], raf = 0, w = 0, h = 0;
+  const userOff = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } };
+  const allowed = () => !reduce.matches && !userOff();
+
+  function size() {
+    const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = r.width; h = r.height; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(70, w / 14));
+    flakes = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 2.2, s: .25 + Math.random() * .6, d: Math.random() * Math.PI * 2 }));
+  }
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(251, 246, 236, .85)";
+    for (const f of flakes) {
+      f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .3;
+      if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function apply() {
+    const on = allowed();
+    cancelAnimationFrame(raf); ctx.clearRect(0, 0, w, h);
+    document.documentElement.classList.toggle("moving", on);
+    btn.setAttribute("aria-pressed", String(!userOff()));
+    btn.textContent = reduce.matches ? "Snow: off (your device asks for less motion)" : `Snow: ${userOff() ? "off" : "on"}`;
+    btn.disabled = reduce.matches;
+    if (on) { size(); frame(); }
+  }
+  btn.addEventListener("click", () => { try { localStorage.setItem(KEY, userOff() ? "0" : "1"); } catch {} apply(); });
+  reduce.addEventListener?.("change", apply);
+  window.addEventListener("resize", () => { if (allowed()) size(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) cancelAnimationFrame(raf); else apply(); });
+  apply();
+})();
+
+// ---------- Code Forge ----------
+(() => {
+  const $ = s => document.querySelector(s);
+
+  // ---------- exercises ----------
+  // Lesson steps: {title, text:[], snippet?, terms?:[[term, meaning]], demo?:{code, page, controls:[{key,label,values,start?}]}, after?:[]}
+  // Demo templates use [[key]] for the value a control swaps in. Quiz: [{q, options:[], answer, why, whyWrong?}]
+  const cardsDiv = (extra = "") => `<div class="cards"><div class="card"><strong>Card 1</strong>Crackers</div><div class="card${extra}"><strong>Card 2</strong>Mince pies</div><div class="card"><strong>Card 3</strong>Fairy lights</div></div>`;
+  const EXERCISES = [{
+    _id: "e01-one-card", title: "1. One card",
+    intro: "Start with one card. Change only the CSS inside <style>.",
+    steps: [
+      "Change the card's font to Georgia. Add one new line inside the .card rule.",
+      "Keep the space round the words. The padding must still work.",
+      "Make the corners square.",
+      "Make the frame festive red: #c8102e."
+    ],
+    starter: `<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>One card</title>
+
+  <style>
+    .card {
+      padding: 16px;
+      color: #c8102e;
+      background: #fff;
+      border: 2px solid #e6d3d8;
+      border-radius: 12px;
+      width: 200px;
+    }
+
+    .card strong {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <strong>Card 2</strong>
+    Mince pies
+  </div>
+</body>
+</html>
+`,
+    checks: [
+      { sel: ".card", prop: "font-family", op: "includes", value: "georgia", label: "The card uses Georgia" },
+      { sel: ".card", prop: "padding-left", op: "notzero", value: "", label: "The padding still works" },
+      { sel: ".card", prop: "border-top-left-radius", op: "equals", value: "0px", label: "The corners are square" },
+      { sel: ".card", prop: "border-top-color", op: "equals", value: "rgb(200, 16, 46)", label: "The frame is festive red" },
+      { sel: ".card strong", prop: "display", op: "equals", value: "block", label: "\"Card 2\" still sits on its own line" }
+    ],
+    lesson: [
+      { title: "Three layers",
+        text: ["Every web page is built from three layers, each with its own language."],
+        terms: [["HTML", "What's on the page: the content and its structure. \"There's a heading, a box, some words.\""],
+                ["CSS", "How it looks: colours, sizes, spacing, borders. CSS stands for Cascading Style Sheets."],
+                ["JavaScript (JS)", "What it does: what happens when you press, type or scroll. Not the same as Java, which is a different language."]],
+        after: ["This exercise is all CSS. You won't touch the HTML or any JavaScript."] },
+      { title: "The page's skeleton",
+        text: ["Most HTML comes in pairs of tags. <div> opens a box and </div> closes it. The slash means \"end\". Everything between the pair sits inside the box.",
+               "A page has two main parts. The head holds information about the page, including the CSS inside <style>. The body holds everything you see."],
+        snippet: "<html>\n  <head>\n    <style>\n      the CSS goes here\n    </style>\n  </head>\n  <body>\n    <div class=\"card\">\n      <strong>Card 2</strong>\n      Mince pies\n    </div>\n  </body>\n</html>",
+        terms: [["tag", "A word in angle brackets, like <div> or <strong>. Most come as an opening and a closing pair."],
+                ["div", "Short for division. A plain box with no look of its own, used to hold things together."],
+                ["strong", "Marks words as important. Browsers show them in bold."]] },
+      { title: "How a CSS rule is written",
+        text: ["A rule says which things to style, then lists instructions for them."],
+        snippet: ".card {\n  padding: 16px;\n}",
+        terms: [["selector", '.card: picks which things this rule styles. The dot means: anything with class="card" in the HTML.'],
+                ["curly brackets { }", "Hold the rule's instructions."],
+                ["property", "padding: what you're changing."],
+                ["value", "16px: the setting for it."],
+                ["semicolon ;", "Ends one instruction, like a full stop."]],
+        after: ["Every instruction has the same shape: property, colon, value, semicolon."] },
+      { title: "Try one line: border",
+        text: ["Some properties take more than one setting, separated by spaces. border takes three: how thick, what kind of line, and what colour."],
+        demo: { code: ".card {\n  border: [[w]] [[s]] [[c]];\n}",
+          page: "<style>body{margin:0;padding:20px;font-family:Georgia,serif;background:#fff}.card{width:180px;padding:12px 16px;color:#c8102e;border:[[w]] [[s]] [[c]]}.card strong{display:block}</style><div class=\"card\"><strong>Card 2</strong>Mince pies</div>",
+          controls: [{ key: "w", label: "how thick", values: ["2px", "6px", "12px"] },
+                     { key: "s", label: "kind of line", values: ["solid", "dashed", "dotted"] },
+                     { key: "c", label: "colour", values: ["#e6d3d8", "#c8102e", "#0a5c32"] }] } },
+      { title: "Padding and rounded corners",
+        text: ["padding is space inside the box, between its frame and its words, on all four sides.",
+               "border-radius rounds the corners. 0 means square corners."],
+        demo: { code: ".card {\n  padding: [[p]];\n  border-radius: [[r]];\n}",
+          page: "<style>body{margin:0;padding:20px;font-family:Georgia,serif;background:#fff}.card{width:180px;padding:[[p]];border-radius:[[r]];color:#c8102e;border:2px solid #c8102e}.card strong{display:block}</style><div class=\"card\"><strong>Card 2</strong>Mince pies</div>",
+          controls: [{ key: "p", label: "padding", values: ["4px", "16px", "32px"], start: 1 },
+                     { key: "r", label: "border-radius", values: ["0", "12px", "24px"], start: 1 }] } },
+      { title: "The browser skips what it can't read",
+        text: ["If the browser can't understand a line, it skips it. It never shows a warning. A missing semicolon, a misspelt property or a setting it doesn't know will all do this.",
+               "A missing semicolon is the sneaky one. The browser reads the two lines as one long instruction, can't understand it, and skips both."],
+        snippet: ".card {\n  font-family: Georgia\n  padding: 16px;\n}",
+        after: ["Here, the card loses its font and its padding. In Code Forge, lines like these turn red, with a note saying where to look."] },
+      { title: "Defaults",
+        text: ["If a rule doesn't mention a property, the browser uses its default: its starting value.",
+               "The default for border-radius is 0, so deleting the border-radius line gives square corners, the same as writing border-radius: 0;"] }
+    ],
+    quiz: [
+      { q: "In padding: 16px; which part is the property?", options: ["padding", "16px", ";"], answer: 0,
+        why: "The property is what you're changing. 16px is its value.", whyWrong: "The property is the what. The value is the setting." },
+      { q: "What does the selector .card do?", options: ["Picks which things the rule styles", "Sets the card's colour", "Ends the rule"], answer: 0,
+        why: "It matches everything with class=\"card\" in the HTML.", whyWrong: "Look at where .card sits: before the curly brackets." },
+      { q: "What does the semicolon do?", options: ["Makes text bold", "Ends one instruction", "Starts a new rule"], answer: 1,
+        why: "It works like a full stop for one instruction.", whyWrong: "Think of it as punctuation." },
+      { q: "font-family: Georgia has no semicolon, and padding: 16px; comes next. What happens?", options: ["Only the font works", "Both work", "Both lines are skipped"], answer: 2,
+        why: "The browser reads them as one broken instruction and skips the lot.", whyWrong: "Without the semicolon, where does the browser think the first instruction ends?" },
+      { q: "In border: 2px solid #c8102e; what does solid set?", options: ["How thick the line is", "The kind of line", "The colour"], answer: 1,
+        why: "2px is how thick, solid is the kind of line, #c8102e is the colour.", whyWrong: "border's three settings go: how thick, what kind, what colour." }
+    ]
+  }, {
+    _id: "e02-three-cards", title: "2. Three cards in a row",
+    intro: "You've learnt the words. Now build it yourself. The .cards rule is empty, ready for you.",
+    steps: [
+      "Make three cards inside the cards box: Card 1 Crackers, Card 2 Mince pies, Card 3 Fairy lights. Copy the whole card, from <div class=\"card\"> to its </div>, and change the words.",
+      "In the .cards rule, turn the grid on with display.",
+      "Still in .cards, set three columns with grid-template-columns. It takes one size per column, separated by spaces. 1fr means one equal share of the space.",
+      "Put 16px of space between the cards with gap."
+    ],
+    starter: `<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Three cards</title>
+
+  <style>
+    .cards {
+    }
+
+    .card {
+      font-family: Georgia;
+      padding: 16px;
+      color: #c8102e;
+      background: #fff;
+      border: 2px solid #c8102e;
+    }
+
+    .card strong {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cards">
+    <div class="card">
+      <strong>Card 2</strong>
+      Mince pies
+    </div>
+  </div>
+</body>
+</html>
+`,
+    checks: [
+      { sel: ".cards .card", op: "count", value: 3, label: "There are three cards inside the cards box" },
+      { sel: ".cards", prop: "display", op: "equals", value: "grid", label: "The grid is on" },
+      { sel: ".cards", prop: "grid-template-columns", op: "words", value: 3, label: "There are three columns" },
+      { sel: ".cards", prop: "column-gap", op: "equals", value: "16px", label: "There's 16px between the cards" }
+    ],
+    lesson: [
+      { title: "Boxes inside boxes",
+        text: ["Last time you styled one card. This time there are three, and they need to sit side by side in a row.",
+               "To lay out several boxes, you put them inside one bigger box. The bigger box is called the container. The boxes inside it are its children."],
+        snippet: "<div class=\"cards\">\n  <div class=\"card\">Card 1</div>\n  <div class=\"card\">Card 2</div>\n  <div class=\"card\">Card 3</div>\n</div>",
+        terms: [["container", "A box that holds other boxes. Here, the div called cards."],
+                ["child", "A box inside a container. Here, each card. (The container is its parent.)"]],
+        after: ["Look at the indents. The three cards are pushed in because they sit inside cards. The browser ignores indents, but they show you the family tree at a glance."] },
+      { title: "Normally, boxes stack",
+        text: ["A div normally takes up a whole line on its own, a bit like a paragraph. So three cards stack one under another, top to bottom.",
+               "That is the browser's default. To put them in a row instead, you tell the container to lay out its children a different way. That's the next step."] },
+      { title: "Turn on the grid, then say how many columns",
+        text: ["display: grid tells the container to lay out its children in rows and columns. It goes on the container, not on the cards, because the container is in charge of where its children sit.",
+               "grid-template-columns then says what columns you want. These two lines work as a pair."],
+        demo: { code: ".cards {\n  display: [[d]];\n  grid-template-columns: [[c]];\n}",
+          page: `<style>body{margin:0;padding:12px;font-family:Georgia,serif;background:#fff}.cards{display:[[d]];grid-template-columns:[[c]];gap:12px}.card{padding:10px 12px;color:#c8102e;background:#fff;border:2px solid #c8102e}.card strong{display:block}</style>${cardsDiv()}`,
+          controls: [{ key: "d", label: "display", values: ["block", "grid"] },
+                     { key: "c", label: "columns", values: ["1fr", "1fr 1fr", "1fr 1fr 1fr"], start: 2 }] },
+        after: ["Notice: while display is block, changing the columns does nothing. The columns only count once the grid is on."] },
+      { title: "fr: a fair share",
+        text: ["fr is short for fraction. 1fr means one share of the space.",
+               "1fr 1fr 1fr makes three columns with one share each, so they're equal. 2fr 1fr 1fr gives the first column two shares, so it's twice as wide as each of the others.",
+               "Each size in the list is one column. Count the sizes and you know how many columns there are."],
+        demo: { code: ".cards {\n  display: grid;\n  grid-template-columns: [[c]];\n}",
+          page: `<style>body{margin:0;padding:12px;font-family:Georgia,serif;background:#fff}.cards{display:grid;grid-template-columns:[[c]];gap:12px}.card{padding:10px 12px;color:#c8102e;background:#fff;border:2px solid #c8102e}.card strong{display:block}</style>${cardsDiv()}`,
+          controls: [{ key: "c", label: "columns", values: ["1fr 1fr 1fr", "2fr 1fr 1fr", "1fr 2fr 1fr", "1fr 1fr"] }] },
+        after: ["Try 1fr 1fr: two sizes, so two columns. The third card has no room in the row, so it starts a new row underneath."] },
+      { title: "gap: space between",
+        text: ["gap sets the space between the children, between columns and between rows. It goes on the container, with the grid.",
+               "Don't mix it up with padding. Padding is space inside each card, between its frame and its words. gap is space outside the cards, between one card and the next."],
+        demo: { code: ".cards {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: [[g]];\n}\n\n.card {\n  padding: [[p]];\n}",
+          page: `<style>body{margin:0;padding:12px;font-family:Georgia,serif;background:#fff}.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:[[g]]}.card{padding:[[p]];color:#c8102e;background:#fff;border:2px solid #c8102e}.card strong{display:block}</style>${cardsDiv()}`,
+          controls: [{ key: "g", label: "gap (between)", values: ["0", "8px", "16px", "32px"], start: 2 },
+                     { key: "p", label: "padding (inside)", values: ["4px", "12px", "24px"], start: 1 }] } },
+      { title: "The four words, together",
+        text: ["That's everything you need for this exercise. Here are the words in one place. Come back to this step any time."],
+        terms: [["display: grid", "Turns the grid on. Goes on the container."],
+                ["grid-template-columns", "One size per column, separated by spaces."],
+                ["fr", "One fair share of the space."],
+                ["gap", "Space between the children. Not the same as padding, which is space inside each one."]] }
+    ],
+    quiz: [
+      { q: "Which box gets display: grid?", options: [".cards, the container", ".card, each card", "body, the whole page"], answer: 0,
+        why: "The container is in charge of where its children sit, so the grid goes on it.", whyWrong: "Think about which box decides where the cards sit." },
+      { q: "grid-template-columns: 1fr 1fr; makes how many columns?", options: ["1", "2", "3"], answer: 1,
+        why: "Each size is one column. Two sizes, two columns.", whyWrong: "Count the sizes in the list." },
+      { q: "In grid-template-columns: 2fr 1fr; which column is wider?", options: ["The first", "The second", "They're the same"], answer: 0,
+        why: "2fr is two shares and 1fr is one, so the first column is twice as wide.", whyWrong: "fr means a share. Which column gets more shares?" },
+      { q: "You want more space between the cards. What do you change?", options: ["gap on .cards", "padding on .card", "border on .card"], answer: 0,
+        why: "gap is space between the cards. Padding is space inside each card.", whyWrong: "That changes something inside each card. You want the space between them." },
+      { q: "You added grid-template-columns, but the cards still stack. What's the most likely reason?", options: ["display: grid is missing, or on the wrong box", "The fr numbers are too small", "The cards need a gap first"], answer: 0,
+        why: "The columns only count once the grid is on, and the grid must be on the container.", whyWrong: "Remember step 3: what had to be true before the columns did anything?" }
+    ]
+  }, {
+    _id: "e03-hover-lift", title: "3. Hover lift (first micro-interaction)",
+    intro: "You've learnt the words. Now build it yourself. The cards are buttons, so the Tab key can reach them.",
+    steps: [
+      "Add a new rule, .card:hover, that moves the card up 4px using transform.",
+      "In the .card rule, add a transition so the transform takes 0.2s. A transition takes the name of what changes, then a time.",
+      "Keyboard users need the lift too. Add .card:focus-visible to your hover rule's selector, separated by a comma, so one rule serves both states.",
+      "Give keyboard users a ring. In a .card:focus-visible rule, use outline, not box-shadow: 3px, solid, #c8102e. Add outline-offset: 2px so the ring sits clear of the border.",
+      "Test it: press Tab in the result box and watch the ring and the lift."
+    ],
+    starter: `<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Hover lift</title>
+
+  <style>
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      padding: 8px;
+    }
+
+    .card {
+      font: inherit;
+      font-family: Georgia;
+      text-align: left;
+      cursor: pointer;
+      padding: 16px;
+      color: #c8102e;
+      background: #fff;
+      border: 2px solid #c8102e;
+    }
+
+    .card strong {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cards">
+    <button class="card" type="button">
+      <strong>Card 1</strong>
+      Crackers
+    </button>
+    <button class="card" type="button">
+      <strong>Card 2</strong>
+      Mince pies
+    </button>
+    <button class="card" type="button">
+      <strong>Card 3</strong>
+      Fairy lights
+    </button>
+  </div>
+</body>
+</html>
+`,
+    checks: [
+      { from: "rule", sel: ".card:hover", prop: "transform", op: "includes", value: "translatey(-4px)", label: "Hovering lifts the card 4px" },
+      { from: "rule", sel: ".card", prop: "transition", op: "includes", value: "transform", label: "The lift is smooth" },
+      { from: "rule", sel: ".card:focus-visible", prop: "transform", op: "includes", value: "translatey(-4px)", label: "The keyboard gets the lift too" },
+      { from: "rule", sel: ".card:focus-visible", prop: "outline-style", op: "equals", value: "solid", label: "Keyboard users get an outline ring" },
+      { from: "rule", sel: ".card:focus-visible", prop: "outline-offset", op: "equals", value: "2px", label: "The ring sits 2px clear of the border" }
+    ],
+    lesson: [
+      { title: "States: CSS for a moment",
+        text: ["So far, every rule has applied all the time. A state is a rule that only applies at certain moments.",
+               "You write a state by adding a colon and a word after the selector. Read .card:hover as \"a card, while the mouse is over it\"."],
+        terms: [[":hover", "While the mouse is over it."],
+                [":focus-visible", "While the keyboard is on it. More on this in step 4."]],
+        demo: { code: ".card:hover {\n  [[h]];\n}",
+          page: `<style>body{margin:0;padding:16px;font-family:Georgia,serif;background:#fff}.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.card{padding:10px 12px;color:#c8102e;background:#fff;border:2px solid #c8102e}.card strong{display:block}.card:hover{[[h]]}</style>${cardsDiv()}`,
+          controls: [{ key: "h", label: "on hover", values: ["border-color: #0a5c32", "background: #fdeaec", "color: #0a5c32"] }] },
+        after: ["Move your mouse over the cards in the result box to see the state switch on and off."] },
+      { title: "Moving a box: transform",
+        text: ["transform moves, grows or turns a box. The boxes around it don't get pushed out of the way.",
+               "translateY moves a box up or down. A minus number moves it up: translateY(-4px) lifts it 4px. translateX moves it sideways. scale makes it bigger or smaller."],
+        demo: { code: ".card {\n  transform: [[t]];\n}",
+          page: `<style>body{margin:0;padding:28px 16px;font-family:Georgia,serif;background:#fff}.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.card{padding:10px 12px;color:#c8102e;background:#fff;border:2px solid #c8102e}.card strong{display:block}.card.two{transform:[[t]]}</style>${cardsDiv(" two")}`,
+          controls: [{ key: "t", label: "transform", values: ["none", "translateY(-4px)", "translateY(-16px)", "translateX(16px)", "scale(1.1)"] }] },
+        after: ["To make it easy to see, the result box applies this to card 2 only. Notice cards 1 and 3 stay exactly where they are."] },
+      { title: "Smooth change: transition",
+        text: ["Without a transition, a change happens in one jump. A transition makes it glide.",
+               "transition takes two settings: what changes, then how long it takes. transition: transform 0.2s means \"when transform changes, take 0.2 seconds\".",
+               "It goes on .card, the normal state, not on the hover rule. Then the move is smooth on the way up and on the way back down."],
+        demo: { code: ".card {\n  transition: [[tr]];\n}\n\n.card:hover {\n  transform: translateY(-4px);\n}",
+          page: `<style>body{margin:0;padding:24px 16px;font-family:Georgia,serif;background:#fff}.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.card{padding:10px 12px;color:#c8102e;background:#fff;border:2px solid #c8102e;transition:[[tr]]}.card strong{display:block}.card:hover{transform:translateY(-4px)}</style>${cardsDiv()}`,
+          controls: [{ key: "tr", label: "transition", values: ["none", "transform 0.2s", "transform 1s"] }] },
+        after: ["Hover the cards with each setting. 1s is slow on purpose, so you can see the glide. 0.2s feels quick but smooth: that's the one most interfaces use."] },
+      { title: "Keyboard users: :focus-visible",
+        text: ["Keyboard users can't hover. They press Tab to move from one control to the next. The control they're on has focus.",
+               ":focus-visible applies while a control has keyboard focus. To give keyboard users the same lift, add it to the hover rule's selector. The comma means \"or\": this rule applies on hover, or on keyboard focus.",
+               "This is an accessibility rule, WCAG 2.4.7 Focus visible: keyboard users must always be able to see where they are."],
+        demo: { code: "[[s]] {\n  transform: translateY(-4px);\n}",
+          page: "<style>body{margin:0;padding:24px 16px;font-family:Georgia,serif;background:#fff}.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.card{font:inherit;text-align:left;padding:10px 12px;color:#c8102e;background:#fff;border:2px solid #c8102e;transition:transform 0.2s}.card strong{display:block}[[s]]{transform:translateY(-4px)}</style><p style=\"margin:0 0 12px;font-family:sans-serif;font-size:14px;color:#555\">Click here, then press Tab.</p><div class=\"cards\"><button class=\"card\" type=\"button\"><strong>Card 1</strong>Crackers</button><button class=\"card\" type=\"button\"><strong>Card 2</strong>Mince pies</button><button class=\"card\" type=\"button\"><strong>Card 3</strong>Fairy lights</button></div>",
+          controls: [{ key: "s", label: "selector", values: [".card:hover", ".card:hover, .card:focus-visible"] }] },
+        after: ["With .card:hover alone, Tab moves through the cards but nothing lifts. Add :focus-visible and the keyboard gets the lift too. (The thin ring you may see is the browser's own default. The next step replaces it with a proper one.)"] },
+      { title: "The ring: outline, not box-shadow",
+        text: ["A focus ring is the line round the control the keyboard is on. You could draw it with box-shadow, but that causes a well-known bug, the disappearing ring: hover and selected rules often use box-shadow too, and the last one written wins.",
+               "outline is a separate property that nothing else here uses, so nothing can wipe it out. It takes the same three settings as border: how thick, what kind of line, what colour.",
+               "outline-offset is the gap between the box's edge and the ring."],
+        demo: { code: ".card:focus-visible {\n  outline: [[w]] solid [[c]];\n  outline-offset: [[o]];\n}",
+          page: `<style>body{margin:0;padding:24px 20px;font-family:Georgia,serif;background:#fff}.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.card{padding:10px 12px;color:#c8102e;background:#fff;border:2px solid #c8102e}.card strong{display:block}.card.on{outline:[[w]] solid [[c]];outline-offset:[[o]]}</style>${cardsDiv(" on")}`,
+          controls: [{ key: "w", label: "how thick", values: ["1px", "3px", "6px"], start: 1 },
+                     { key: "o", label: "outline-offset", values: ["0", "2px", "6px"], start: 1 },
+                     { key: "c", label: "colour", values: ["#c8102e", "#ffd23f"] }] },
+        after: ["To make it easy to see, the result box shows card 2 as if the keyboard were on it. 1px is too faint to find quickly; 3px with a 2px gap reads clearly.",
+                "The ring must also contrast at least 3:1 with what's around it (WCAG 1.4.11). Festive red on white measures about 6:1. Try gold, the star in this page's header: on white it measures under 1.5:1, so it fails. Gold works in the green header above, but not here. Same colour, different background, different answer."] },
+      { title: "The words, together",
+        text: ["That's everything you need for this exercise. Come back to this step any time."],
+        terms: [[":hover", "A state: while the mouse is over it."],
+                [":focus-visible", "A state: while the keyboard is on it."],
+                ["transform: translateY(-4px)", "Moves the box up 4px without pushing its neighbours."],
+                ["transition: transform 0.2s", "Makes the move glide over 0.2 seconds. Goes on the normal .card rule."],
+                ["comma in a selector", "Means \"or\": the rule applies to either."],
+                ["outline", "Draws the focus ring. Same three settings as border."],
+                ["outline-offset", "The gap between the box and the ring."]] }
+    ],
+    quiz: [
+      { q: ".card:hover applies when…", options: ["the mouse is over a card", "the keyboard is on a card", "always"], answer: 0,
+        why: ":hover is the mouse state.", whyWrong: "Which state was the mouse, and which was the keyboard?" },
+      { q: "transform: translateY(-4px) moves the card…", options: ["down 4px", "up 4px", "right 4px"], answer: 1,
+        why: "Y is up and down, and a minus number moves it up.", whyWrong: "Y is up and down. What does the minus sign do?" },
+      { q: "Where does the transition go?", options: ["On .card, the normal rule", "On .card:hover only", "On the .cards container"], answer: 0,
+        why: "On the normal rule, so the move is smooth both up and back down.", whyWrong: "If it's only on hover, what happens when the mouse leaves?" },
+      { q: "What does the comma in .card:hover, .card:focus-visible mean?", options: ["Both at the same time", "Either one: \"or\"", "It's a mistake"], answer: 1,
+        why: "The rule applies on hover, or on keyboard focus.", whyWrong: "A keyboard user and a mouse user are rarely the same moment. Which reading makes sense?" },
+      { q: "Why draw the focus ring with outline, not box-shadow?", options: ["outline is brighter", "Other rules also use box-shadow and can wipe the ring out", "box-shadow doesn't work on buttons"], answer: 1,
+        why: "outline is a separate property, so hover and selected rules can't overwrite it.", whyWrong: "Think about what else on a card might use box-shadow." }
+    ]
+  }];
+  let ex = EXERCISES[0];
+  const STORE = "code-forge-festive-";
+
+  // ---------- editor ----------
+  let escPressed = false;
+  const cm = CodeMirror.fromTextArea($("#code"), {
+    mode: "htmlmixed", lineNumbers: true, lineWrapping: true, indentUnit: 2, tabSize: 2,
+    indentWithTabs: false, smartIndent: true, inputStyle: "contenteditable", screenReaderLabel: "Your code",
+    extraKeys: {
+      Tab: c => { if (escPressed) { escPressed = false; return CodeMirror.Pass; } c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("  "); },
+      "Shift-Tab": c => { if (escPressed) { escPressed = false; return CodeMirror.Pass; } c.indentSelection("subtract"); },
+      Esc: () => { escPressed = true; }
+    }
+  });
+  cm.on("keydown", (c, e) => { if (e.key !== "Escape" && e.key !== "Tab" && e.key !== "Shift") escPressed = false; });
+
+  // ---------- problems the browser will skip ----------
+  const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+  const OPTIONAL_CLOSE = new Set(["p", "li", "td", "th", "tr", "option", "dt", "dd"]);
+  const lineAt = (src, idx) => src.slice(0, idx).split("\n").length - 1;
+
+  function lintCss(src) {
+    const out = [];
+    const lines = src.split("\n");
+    let inStyle = false, depth = 0, open = -1, pending = null;
+    lines.forEach((raw, i) => {
+      let t = raw, closeStyle = false;
+      if (!inStyle) { const m = t.match(/<style[^>]*>/i); if (!m) return; inStyle = true; t = t.slice(m.index + m[0].length); }
+      const end = t.search(/<\/style>/i);
+      if (end > -1) { t = t.slice(0, end); closeStyle = true; }
+      t = t.replace(/\/\*.*?\*\//g, "");
+      let s = t.trim();
+      if (s && pending !== null) {
+        if (!s.startsWith("}")) out.push({ lines: [pending, i], msg: `The browser can't read lines ${pending + 1} and ${i + 1}, so it skips both. Look at how line ${pending + 1} ends.` });
+        pending = null;
+      }
+      if (s.includes("{")) {
+        if (depth > 0) out.push({ lines: [i], msg: `A new rule starts on line ${i + 1} before the rule above it has closed. Look for a missing }.` });
+        const before = s.slice(0, s.indexOf("{")).trim();
+        if (!before && !(i > 0 && lines[i - 1].trim() && !lines[i - 1].trim().endsWith("}") && !lines[i - 1].trim().endsWith(";"))) out.push({ lines: [i], msg: `The rule on line ${i + 1} has no selector, so the browser doesn't know what to style.` });
+        depth = 1; open = i; s = s.slice(s.indexOf("{") + 1);
+      }
+      let closes = false;
+      if (s.includes("}")) { closes = true; s = s.slice(0, s.indexOf("}")); }
+      if (depth > 0) {
+        const pieces = s.split(";");
+        pieces.forEach((p, k) => {
+          const d = p.trim(); if (!d) return;
+          const last = k === pieces.length - 1;
+          if (!d.includes(":")) { out.push({ lines: [i], msg: `Line ${i + 1} isn't an instruction the browser can read. An instruction needs a name, a colon, then a setting.` }); return; }
+          const prop = d.slice(0, d.indexOf(":")).trim().toLowerCase();
+          const val = d.slice(d.indexOf(":") + 1).trim().replace(/\s*!important$/i, "");
+          if (prop.startsWith("--")) { if (last && !closes) pending = i; return; }
+          if (!CSS.supports(prop, "inherit")) out.push({ lines: [i], msg: `Line ${i + 1}: the browser doesn't know the word "${prop}", so it skips this line. Check the spelling.` });
+          else if (!val) out.push({ lines: [i], msg: `Line ${i + 1} has nothing after the colon, so the browser skips it.` });
+          else if (!CSS.supports(prop, val)) out.push({ lines: [i], msg: `Line ${i + 1}: the browser doesn't understand "${val}" as a setting for ${prop}, so it skips this line.` });
+          if (last && !closes) pending = i;
+        });
+      }
+      if (closes) {
+        if (depth === 0) out.push({ lines: [i], msg: `There's a } on line ${i + 1} with no { to match it.` });
+        depth = 0; pending = null;
+      }
+      if (closeStyle) {
+        if (depth > 0) out.push({ lines: [open], msg: `The rule that starts on line ${open + 1} never closes. Look for its }.` });
+        inStyle = false; depth = 0; pending = null;
+      }
+    });
+    return out;
+  }
+
+  function lintHtml(src) {
+    const out = [], stack = [];
+    const re = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*?(\/?)>/g;
+    let m;
+    while ((m = re.exec(src))) {
+      const closing = m[1] === "/", name = m[2].toLowerCase(), line = lineAt(src, m.index);
+      if (!closing && (name === "style" || name === "script")) {
+        const endRe = new RegExp(`</${name}\\s*>`, "ig"); endRe.lastIndex = re.lastIndex;
+        const e = endRe.exec(src);
+        if (!e) { out.push({ lines: [line], msg: `The <${name}> on line ${line + 1} is never closed. Look for its </${name}>.` }); break; }
+        re.lastIndex = e.index + e[0].length; continue;
+      }
+      if (VOID.has(name) || m[3] === "/") continue;
+      if (!closing) { stack.push({ name, line }); continue; }
+      const at = stack.map(x => x.name).lastIndexOf(name);
+      if (at === -1) { out.push({ lines: [line], msg: `There's a </${name}> on line ${line + 1} with no <${name}> to match it.` }); continue; }
+      while (stack.length > at + 1) {
+        const u = stack.pop();
+        if (!OPTIONAL_CLOSE.has(u.name)) out.push({ lines: [u.line], msg: `The <${u.name}> opened on line ${u.line + 1} is never closed. Look for its </${u.name}>.` });
+      }
+      stack.pop();
+    }
+    stack.filter(u => !OPTIONAL_CLOSE.has(u.name)).forEach(u => out.push({ lines: [u.line], msg: `The <${u.name}> opened on line ${u.line + 1} is never closed. Look for its </${u.name}>.` }));
+    return out;
+  }
+
+  let marked = [], problems = [];
+  function runLint() {
+    marked.forEach(l => cm.removeLineClass(l, "background", "cm-badline"));
+    marked = [];
+    const src = cm.getValue();
+    problems = [...lintCss(src), ...lintHtml(src)].sort((a, b) => a.lines[0] - b.lines[0]);
+    problems.forEach(p => p.lines.forEach(l => { const h = cm.addLineClass(l, "background", "cm-badline"); if (h) marked.push(h); }));
+    const box = $("#problems");
+    if (!problems.length) { box.className = "problems ok"; box.textContent = "None found. The browser can read every line."; return; }
+    box.className = "problems bad";
+    box.innerHTML = `<ul>${problems.map((p, n) => `<li><button class="goto" type="button" data-n="${n}">Go to line ${p.lines[0] + 1}</button> ${esc(p.msg)}</li>`).join("")}</ul>`;
+  }
+  $("#problems").addEventListener("click", ev => {
+    const b = ev.target.closest("button.goto"); if (!b) return;
+    const l = problems[+b.dataset.n].lines[0];
+    cm.focus(); cm.setCursor({ line: l, ch: cm.getLine(l).length }); cm.scrollIntoView(null, 80);
+  });
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ---------- live result (no scripts run in it) ----------
+  const frame = $("#preview");
+  function render() { frame.srcdoc = cm.getValue(); }
+
+  // ---------- check my work ----------
+  function frameDoc() { try { return frame.contentDocument; } catch { return null; } }
+  function ruleValue(doc, sel, prop) {
+    for (const sheet of doc.styleSheets) {
+      let rules; try { rules = sheet.cssRules; } catch { continue; }
+      for (const r of rules) if (r.selectorText && r.selectorText.split(",").map(x => x.trim()).includes(sel)) { const v = r.style.getPropertyValue(prop); if (v) return v; }
+    }
+    return "";
+  }
+  function runChecks() {
+    const doc = frameDoc();
+    const list = $("#results");
+    if (!doc) { list.innerHTML = `<li class="fail">The result hasn't loaded yet. Try again in a moment.</li>`; return []; }
+    const res = (ex.checks || []).map(c => {
+      if (c.op === "count") return { label: c.label, pass: doc.querySelectorAll(c.sel).length === +c.value };
+      let v = "";
+      if (c.from === "rule") v = ruleValue(doc, c.sel, c.prop);
+      else { const el = doc.querySelector(c.sel); v = el ? getComputedStyle(el).getPropertyValue(c.prop) : ""; }
+      v = String(v).trim().toLowerCase();
+      const want = String(c.value).toLowerCase();
+      const pass = c.op === "includes" ? v.includes(want) : c.op === "not" ? v !== want : c.op === "notzero" ? (v !== "" && parseFloat(v) > 0) : c.op === "words" ? (v.split(/\s+/).filter(Boolean).length === +c.value) : v === want;
+      return { label: c.label, pass };
+    });
+    const done = res.filter(r => r.pass).length;
+    const last = EXERCISES.indexOf(ex) === EXERCISES.length - 1;
+    list.innerHTML = res.map(r => `<li class="${r.pass ? "pass" : "fail"}">${r.pass ? "Done" : "Not yet"}: ${esc(r.label)}</li>`).join("")
+      + `<li class="${done === res.length ? "pass" : "fail"}"><strong>${done === res.length ? `All ${res.length} done. ${last ? "That's all three: you've built an accessible micro-interaction. Happy holidays!" : "Well done. Pick the next exercise from the menu at the top."}` : `${done} of ${res.length} done.`}</strong></li>`;
+    return res;
+  }
+  $("#check").addEventListener("click", () => { runLint(); runChecks(); });
+
+  // ---------- learn first, then check, then write ----------
+  let lessonIdx = 0, progress = {};
+  const fill = (t, st) => String(t).replace(/\[\[(\w+)\]\]/g, (m, k) => (k in st ? st[k] : m));
+  function hl(code) {
+    return String(code).split("\n").map(line => {
+      if (/^\s*</.test(line)) return esc(line)
+        .replace(/(&lt;\/?)([\w-]+)/g, '<span class="u">$1</span><span class="s">$2</span>')
+        .replace(/([\w-]+)=(&quot;[^&]*?&quot;)/g, '<span class="p">$1</span>=<span class="q">$2</span>')
+        .replace(/(\/?&gt;)/g, '<span class="u">$1</span>');
+      let m = line.match(/^(\s*)([^{]*?)(\s*\{)(.*)$/);
+      if (m) return esc(m[1]) + `<span class="s">${esc(m[2])}</span><span class="u">${esc(m[3])}</span>` + esc(m[4]);
+      m = line.match(/^(\s*)([\w-]+)(\s*:\s*)([^;]*)(;?)(.*)$/);
+      if (m) return esc(m[1]) + `<span class="p">${esc(m[2])}</span><span class="u">${esc(m[3])}</span><span class="v">${esc(m[4])}</span><span class="u">${esc(m[5])}</span>` + esc(m[6]);
+      if (line.trim() === "}") return `<span class="u">${esc(line)}</span>`;
+      return esc(line);
+    }).join("\n");
+  }
+
+  function setStage(s) {
+    $("#learn").hidden = s !== "learn"; $("#quiz").hidden = s !== "check"; $("#doStage").hidden = s !== "do";
+    document.querySelectorAll("#stages button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.stage === s)));
+    if (s === "learn") renderLearn();
+    if (s === "check") renderQuiz();
+    if (s === "do") setTimeout(() => cm.refresh(), 0);
+  }
+  $("#stages").addEventListener("click", ev => { const b = ev.target.closest("button[data-stage]"); if (b) setStage(b.dataset.stage); });
+
+  function markStages() {
+    const lbl = { learn: "1. Learn", check: "2. Check you've got it", do: "3. Write the code" };
+    document.querySelectorAll("#stages button").forEach(b => {
+      const done = (b.dataset.stage === "learn" && progress.learned) || (b.dataset.stage === "check" && progress.checked);
+      b.innerHTML = esc(lbl[b.dataset.stage]) + (done ? ' <span class="tick">· done</span>' : "");
+    });
+  }
+  function saveProgress(patch) {
+    progress = { ...progress, ...patch };
+    markStages();
+    try { localStorage.setItem(STORE + "progress-" + ex._id, JSON.stringify(progress)); } catch {}
+  }
+
+  function renderLearn() {
+    const L = ex.lesson || [], st = L[lessonIdx];
+    if (!st) return;
+    const box = $("#learn");
+    box.innerHTML = `<p class="count">Step ${lessonIdx + 1} of ${L.length}</p>
+      <h2>${esc(st.title)}</h2>
+      ${(st.text || []).map(p => `<p>${esc(p)}</p>`).join("")}
+      ${st.snippet ? `<pre class="snippet">${hl(st.snippet)}</pre>` : ""}
+      ${st.terms ? `<dl class="terms">${st.terms.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>` : ""}
+      ${st.demo ? `<div class="demo"><p class="small"><strong>Try it.</strong> Press a button and watch the code and the result change together.</p><pre class="snippet" id="demoCode"></pre><div id="demoCtl" style="display:grid;gap:8px"></div><iframe id="demoFrame" title="Result of the code above" sandbox="allow-same-origin"></iframe></div>` : ""}
+      ${st.after ? st.after.map(p => `<p>${esc(p)}</p>`).join("") : ""}
+      <div class="nav">
+        ${lessonIdx > 0 ? `<button class="btn quiet" type="button" id="lBack">Back</button>` : ""}
+        ${lessonIdx < L.length - 1 ? `<button class="btn" type="button" id="lNext">Next</button>` : `<button class="btn" type="button" id="lDone">Done: check you've got it</button>`}
+      </div>`;
+    if (st.demo) {
+      const d = st.demo, state = {};
+      d.controls.forEach(c => state[c.key] = c.values[c.start ?? 0]);
+      const draw = () => { $("#demoCode").innerHTML = hl(fill(d.code, state)); $("#demoFrame").srcdoc = fill(d.page, state); };
+      $("#demoCtl").innerHTML = d.controls.map(c => `<div class="ctl"><span class="name">${esc(c.label)}</span>${c.values.map(v => `<button type="button" data-k="${esc(c.key)}" data-v="${esc(v)}" aria-pressed="${v === state[c.key]}">${esc(v)}</button>`).join("")}</div>`).join("");
+      $("#demoCtl").addEventListener("click", ev => {
+        const b = ev.target.closest("button[data-k]"); if (!b) return;
+        state[b.dataset.k] = b.dataset.v;
+        $("#demoCtl").querySelectorAll(`button[data-k="${b.dataset.k}"]`).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        draw();
+      });
+      draw();
+    }
+    $("#lBack")?.addEventListener("click", () => { lessonIdx--; renderLearn(); box.scrollIntoView({ block: "start" }); });
+    $("#lNext")?.addEventListener("click", () => { lessonIdx++; renderLearn(); box.scrollIntoView({ block: "start" }); });
+    $("#lDone")?.addEventListener("click", () => { saveProgress({ learned: true }); setStage("check"); $("#quiz").scrollIntoView({ block: "start" }); });
+  }
+
+  function renderQuiz() {
+    const Q = ex.quiz || [];
+    const box = $("#quiz");
+    const got = new Set();
+    box.innerHTML = `<p class="count">${Q.length} quick questions</p><h2>Check you've got it</h2>
+      <p>Tap an answer. If it's not right, you'll get a nudge, and you can try again as often as you like.</p>
+      ${Q.map((q, n) => `<div class="q" data-n="${n}"><p><strong>${n + 1}. ${esc(q.q)}</strong></p>
+        <div class="qopts">${q.options.map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+        <p class="why" hidden></p></div>`).join("")}
+      <div class="nav" id="qDone" hidden><button class="btn" type="button">All right. Now write the code</button></div>
+      <div class="nav"><button class="btn quiet" type="button" id="qBack">Back to the lesson</button></div>`;
+    // Show each question's options in a fresh random order; data-k keeps the original index for marking.
+    box.querySelectorAll(".qopts").forEach(o => { const kids = [...o.children]; for (let i = kids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [kids[i], kids[j]] = [kids[j], kids[i]]; } kids.forEach(k => o.append(k)); });
+    box.querySelectorAll(".q").forEach(div => div.addEventListener("click", ev => {
+      const b = ev.target.closest("button[data-k]"); if (!b || b.disabled) return;
+      const q = Q[+div.dataset.n], why = div.querySelector(".why");
+      why.hidden = false;
+      if (+b.dataset.k === q.answer) {
+        b.classList.add("right");
+        div.querySelectorAll("button").forEach(x => x.disabled = true);
+        why.className = "why ok"; why.textContent = "Yes. " + q.why;
+        got.add(div.dataset.n);
+        if (got.size === Q.length) { $("#qDone").hidden = false; saveProgress({ checked: true }); }
+      } else {
+        b.classList.add("wrong");
+        why.className = "why no"; why.textContent = "Not quite. " + (q.whyWrong || "Have another look at the lesson, then try again.");
+      }
+    }));
+    $("#qDone button").addEventListener("click", () => { setStage("do"); $("#doStage").scrollIntoView({ block: "start" }); });
+    $("#qBack").addEventListener("click", () => { lessonIdx = 0; setStage("learn"); });
+  }
+
+  function setupStages() {
+    $("#stages").hidden = false;
+    progress = {};
+    try { progress = JSON.parse(localStorage.getItem(STORE + "progress-" + ex._id) || "{}"); } catch {}
+    lessonIdx = 0;
+    markStages();
+    setStage(!progress.checked ? (progress.learned ? "check" : "learn") : "do");
+  }
+
+  // ---------- saving (this browser only) ----------
+  let loading = false;
+  function scheduleSave() {
+    if (loading) return;
+    try { localStorage.setItem(STORE + ex._id, cm.getValue()); $("#saved").textContent = "Saved in this browser."; }
+    catch { $("#saved").textContent = "This browser isn't saving. Your work will go when you close the page."; }
+  }
+
+  function loadExercise(id) {
+    ex = EXERCISES.find(e => e._id === id) || EXERCISES[0];
+    $("#intro").textContent = ex.intro || "";
+    $("#steps").innerHTML = (ex.steps || []).map(s => `<li>${esc(s)}</li>`).join("");
+    $("#results").innerHTML = "";
+    try { localStorage.setItem(STORE + "ex", ex._id); } catch {}
+    let code = null;
+    try { code = localStorage.getItem(STORE + ex._id); } catch {}
+    loading = true; cm.setValue(code ?? ex.starter); cm.clearHistory(); loading = false;
+    runLint(); render();
+    setupStages();
+  }
+
+  $("#exPick").innerHTML = EXERCISES.map(e => `<option value="${esc(e._id)}">${esc(e.title)}</option>`).join("");
+  $("#exPick").addEventListener("change", e => loadExercise(e.target.value));
+
+  // ---------- buttons ----------
+  $("#tidy").addEventListener("click", () => { const n = cm.lineCount(); cm.operation(() => { for (let i = 0; i < n; i++) cm.indentLine(i, "smart"); }); cm.focus(); });
+  $("#reset").addEventListener("click", () => { $("#confirm").hidden = false; $("#resetNo").focus(); });
+  $("#resetNo").addEventListener("click", () => { $("#confirm").hidden = true; $("#reset").focus(); });
+  $("#resetYes").addEventListener("click", () => { $("#confirm").hidden = true; cm.setValue(ex.starter); cm.focus(); });
+
+  let lintTimer = null;
+  cm.on("change", () => {
+    clearTimeout(lintTimer);
+    lintTimer = setTimeout(() => { runLint(); render(); }, 350);
+    scheduleSave();
+  });
+
+  // ---------- start ----------
+  let start = EXERCISES[0]._id;
+  try { start = localStorage.getItem(STORE + "ex") || start; } catch {}
+  $("#exPick").value = start;
+  loadExercise(start);
+})();
+</script>
+</body>
+</html>
