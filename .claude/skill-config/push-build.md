@@ -53,7 +53,7 @@
   - **TAB6102 Rise case and the six Rise test-course links survived the copy** (added 28 Oct 2026, not in any
     design handoff; Tiro named on that case only, see the repo `CLAUDE.md`):
     ```bash
-    grep -o "360.articulate.com/review/content/" index.html | wc -l   # must return 7 (1 course + 6 test courses)
+    grep -o "360.articulate.com/review/content/" index.html | wc -l   # must return 8 (1 course + 6 test courses + the Perpetual Notepad card's "See it in Rise", added 6 Dec 2026)
     ls assets/tab6102/*.webp | wc -l                          # must return 3
     ```
   - **Emma Lewis's testimonial survived the copy** (added 23 Sept 2026, not in any design handoff):
@@ -67,7 +67,7 @@
     grep -c "onlycells.co.uk/cases/" index.html   # must return 1
     ```
     Since 28 Sept 2026 this is the **first lead case in Work** (owner: new and exciting, so higher up), not a
-    grid card; the grid is five cards (3+2). Only Cells has given permission, on a condition: snippets
+    grid card; the grid is six cards (3+3) since the Perpetual Notepad card was added on 6 Dec 2026. Only Cells has given permission, on a condition: snippets
     and stills come from **published** cases only (202610 onward), never an unpublished case or a
     prototype. Link to the live case on onlycells.co.uk, never the `hosted_content/onlycells` review
     copies. The permission record is in the owner's **private** register,
@@ -101,6 +101,15 @@
     client approved THIS video for the portfolio (record in the private register). The player page
     plays the WebM (MP4 fallback) with the poster and repeats the note. When the music version is made, replace
     the MP4 and WebM under the same names.
+  - **Perpetual Notepad free download survived the copy** (added 6 Dec 2026, owner: a card on the home page,
+    sixth in the Work grid; not in any design handoff):
+    ```bash
+    grep -c "showcase/perpetual-notepad/perpetual-notepad-v7.6.zip" index.html   # must return 1
+    grep -c "showcase/perpetual-notepad/how-to-use.html" index.html             # must return 1
+    ls showcase/perpetual-notepad/perpetual-notepad-v7.6.zip showcase/perpetual-notepad/how-to-use.html
+    ```
+    The pack is built from `HTML Edits\Reflection Notepad\free-pack\build_pack.py` (source: `v7.6\notepad.js`).
+    A new notepad version is rebuilt there, then copied here under a new file name, and the card's link moves with it.
   - **Proof links survived the copy** (restored 28 Sept 2026; the 16 Sept rebuild kept each piece of work's
     sentence and dropped the walkthrough or live tool that showed it):
     ```bash
