@@ -37,6 +37,7 @@
   <table>
     <tr><th>File</th><th>What it is</th></tr>
     <tr><td><code>index.html</code></td><td>The page that holds the notepad. Your colour settings are near the top.</td></tr>
+    <tr><td><code>moodle.html</code></td><td>The same notepad, sized to fill Moodle's Embed box so there is no scroll bar. Use it in Moodle instead of <code>index.html</code>.</td></tr>
     <tr><td><code>notepad.js</code></td><td>The notepad itself. Leave it next to <code>index.html</code>.</td></tr>
     <tr><td><code>how-to-use.html</code></td><td>This guide. Safe to leave in the zip.</td></tr>
   </table>
@@ -53,8 +54,9 @@
     <li>Turn editing on. Choose <b>Add an activity or resource</b>, then <b>File</b>.</li>
     <li>Drag the zip into the file box.</li>
     <li>Click the zip and choose <b>Unzip</b>.</li>
-    <li>Click <code>index.html</code> and choose <b>Set main file</b>. You can delete the zip itself from the box.</li>
-    <li>Under <b>Appearance</b>, set <b>Display</b> to <b>Embed</b> (or <b>Open</b> for a full page). Save.</li>
+    <li>Click <code>moodle.html</code> and choose <b>Set main file</b>. You can delete the zip itself from the box.</li>
+    <li>Under <b>Appearance</b>, set <b>Display</b> to <b>Embed</b>. Save. The notepad fills the space under the Moodle header.</li>
+    <li>For a full page without the Moodle header, choose <b>Open</b> instead.</li>
   </ol>
 
   <h2>Add it to any other website or LMS</h2>
@@ -69,7 +71,7 @@
   </ol>
 
   <h2>Change the colours</h2>
-  <p>Open <code>index.html</code> in any text editor and change the two colours near the top:</p>
+  <p>Open <code>index.html</code> (or <code>moodle.html</code> for Moodle) in any text editor and change the two colours near the top:</p>
   <ul>
     <li><code>AccentHex</code>: the button colour.</li>
     <li><code>AccentTextHex</code>: the text on the buttons.</li>
@@ -91,7 +93,8 @@
   <h2>Where it has been tested</h2>
   <ul>
     <li><b>Rise 360:</b> in use in live courses.</li>
-    <li><b>Moodle and other LMSs:</b> tested in frames that behave like an LMS, not yet in a live Moodle course. If something trips you up, let me know.</li>
+    <li><b>Moodle:</b> tested in a live Moodle course, as a File resource using <code>moodle.html</code> with Display set to Embed.</li>
+    <li><b>Other LMSs:</b> tested in frames that behave like an LMS. If something trips you up, let me know.</li>
     <li><b>Storyline:</b> an earlier version runs in a live Storyline course. This version has been tested on a Storyline-style test page, not yet in a published course.</li>
   </ul>
 
