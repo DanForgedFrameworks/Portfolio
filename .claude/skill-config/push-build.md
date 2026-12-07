@@ -9,10 +9,11 @@
 - **Repo root:** `C:\Users\celt_\OneDrive\VLE e-Learning Documents\FFW Portfolio\Forged Frameworks Portfolio\github-deploy`
 - **Bundle source pattern:** a sibling `Forged Frameworks Portfolio <version>\github-deploy` folder
 - **Live URL base:** `https://danforgedframeworks.github.io/Portfolio/`
-- **Entry page:** `index.html` (the main site: hero with the design panel, the learning-design problem, range, work, Catalyst with the terminal, about, engagement, contact)
+- **Entry page:** `index.html` (the main site, slimmed 7 Dec 2026: headline, about, asides, work (lead cases plus three cards), the design panel, numbers, Catalyst with the terminal, testimonials, engagement, contact). Everything else is on `more-work.html`: the other four build cards, the Codex rail and Rise links, range, the learning-design problem, artefacts, sectors and accessibility, ethos.
 
 - **Core pages** (must exist at root after deploy):
   - `index.html`
+  - `more-work.html` (added 7 Dec 2026; on PUBLISH in `.github/publish-site.sh`)
   - `accreditation-quality.html`
   - `learning-design.html` (redirect stub to `index.html#work`, kept so old links survive)
   - `404.html`
@@ -20,6 +21,7 @@
 - **Entry-page navigation targets** (linked from `index.html` with the silver-rain transition in `forge.js`; each must exist):
   - `accreditation-quality.html`
   - `cv/index.html`
+  - `more-work.html` (the "See all the work" card)
 
 - **Keep** (tracked but never in a bundle; excluded from the stale-file diff and never `git rm`'d — see *Standalone pages* below):
   - `cv/`
@@ -37,14 +39,14 @@
   - `tweaks-app.jsx`, `tweaks-panel.jsx`
 
 - **Extra QA checks** (mirror anything the bundle's handover doc specifies):
-  - Both pages stamp cache-busters: confirm `forge.css?v=NNN`, `forge.js?v=NNN`, `transition.js?v=NNN`
-    and `assets/colors_and_type.css?v=NNN` were bumped together in `index.html` and `accreditation-quality.html`
+  - All three pages stamp cache-busters: confirm `forge.css?v=NNN`, `forge.js?v=NNN`, `transition.js?v=NNN`
+    and `assets/colors_and_type.css?v=NNN` were bumped together in `index.html`, `more-work.html` and `accreditation-quality.html`
   - `transition.js` present at root (its `FFBackground` owns the Motion switch; `FFTransition` is no longer used)
   - `forge.css` and `forge.js` present at root (shared by both pages). `site.css` and `app.js` are no longer
     loaded by either page; they are kept only until the old layout is confirmed unwanted.
-  - **Support link survived the copy** — both pages must count `1`, and `forge.css` must still carry the rule:
+  - **Support link survived the copy** — all three pages must count `1`, and `forge.css` must still carry the rule:
     ```bash
-    grep -c "buymeacoffee.com" index.html accreditation-quality.html
+    grep -c "buymeacoffee.com" index.html more-work.html accreditation-quality.html
     grep -q "ff-support__link" forge.css && echo "forge.css OK" || echo "forge.css MISSING"
     ```
     The Buy Me a Coffee link sits in each page's footer `.footer__links`, before the Motion button.
@@ -53,7 +55,8 @@
   - **TAB6102 Rise case and the six Rise test-course links survived the copy** (added 28 Oct 2026, not in any
     design handoff; Tiro named on that case only, see the repo `CLAUDE.md`):
     ```bash
-    grep -o "360.articulate.com/review/content/" index.html | wc -l   # must return 8 (1 course + 6 test courses + the Perpetual Notepad card's "See it in Rise", added 6 Dec 2026)
+    grep -o "360.articulate.com/review/content/" index.html | wc -l       # must return 2 (the TAB6102 course + the Perpetual Notepad card's "See it in Rise")
+    grep -o "360.articulate.com/review/content/" more-work.html | wc -l   # must return 6 (the six Rise test courses, moved here 7 Dec 2026)
     ls assets/tab6102/*.webp | wc -l                          # must return 3
     ```
   - **Emma Lewis's testimonial survived the copy** (added 23 Sept 2026, not in any design handoff):
@@ -87,7 +90,7 @@
     autoplays. "More about the build" opens the showcase page, which plays the same cut.
   - **FFW showcase teaser survived the copy** (added 28 Sept 2026, not in any design handoff):
     ```bash
-    grep -c "showcase/ffw-teaser/index.html" index.html               # must return 2 (thumbnail + footer link)
+    grep -c "showcase/ffw-teaser/index.html" index.html               # must return 3 (thumbnail + footer link + "Watch an example" in the review-and-uplift case, 7 Dec 2026)
     grep -c "The video, example and review page are generalised" index.html   # must return 1
     grep -c "showcase/ffw-teaser/review-pack/index.html" index.html   # must return 1
     grep -c 'id="ffTeaserViewer"' index.html                          # must return 1 (the in-page viewer)
@@ -113,9 +116,9 @@
   - **Proof links survived the copy** (restored 28 Sept 2026; the 16 Sept rebuild kept each piece of work's
     sentence and dropped the walkthrough or live tool that showed it):
     ```bash
-    grep -o "patterns/fibre-id/index.html\|assets/fibre-id.mp4\|assets/prevent-duty.mp4\|patterns/digital-maturity/index.html\|11wAh8SvqFwidSCHySYg4kLKq22ytnrQs\|1xb6TjhTQBSo0jhOVsL2eAsnPwa8dEdfz\|patterns/swipe/swipe-quiz.html\|patterns/3d/molecule-viewer.html" index.html | sort | uniq -c
+    grep -o "patterns/fibre-id/index.html\|assets/fibre-id.mp4\|assets/prevent-duty.mp4\|patterns/digital-maturity/index.html\|11wAh8SvqFwidSCHySYg4kLKq22ytnrQs\|1xb6TjhTQBSo0jhOVsL2eAsnPwa8dEdfz\|patterns/swipe/swipe-quiz.html\|patterns/3d/molecule-viewer.html" index.html more-work.html | sort | uniq -c
     ```
-    All eight must be listed; the swipe quiz and molecule viewer count `2` (card + Codex rail), the rest `1`. Asbestos
+    All eight must be listed (since 7 Dec 2026 the two Asbestos links are in `index.html`, the other six in `more-work.html`); the swipe quiz and molecule viewer count `2` (card + Codex rail), the rest `1`. Asbestos
     lead case: Identification Matrix + tool walkthrough (`.lead-case__links`). Prevent: walkthrough. Lab
     Management: Drive show and tell + Digital Maturity Diagnostic. Microbiology: Drive show and tell +
     swipe quiz + molecule viewer. The two Drive walkthroughs were public (played signed-out) on 28 Sept 2026.

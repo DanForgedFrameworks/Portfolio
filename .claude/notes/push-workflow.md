@@ -65,12 +65,13 @@ Both must return **no matches** in deployed pages.
 ```bash
 grep -c "accreditation-quality\.html" index.html
 grep -c "cv/index\.html" index.html
+grep -c "more-work\.html" index.html
 ```
-Both counts must be at least `1`.
+All three counts must be at least `1`. (`more-work.html` since 7 Dec 2026: the home page's "See all the work" card.)
 
 #### 4c — Core pages exist at root
 ```bash
-ls index.html accreditation-quality.html learning-design.html 404.html forge.css forge.js transition.js
+ls index.html more-work.html accreditation-quality.html learning-design.html 404.html forge.css forge.js transition.js
 ```
 
 #### 4d — `.nojekyll` is present (required for GitHub Pages)

@@ -15,7 +15,7 @@ out="${1:?usage: publish-site.sh <out-dir>}"
 
 # Published. Folders go whole, minus the STRIP file types below.
 PUBLISH=(
-  index.html accreditation-quality.html learning-design.html 404.html
+  index.html more-work.html accreditation-quality.html learning-design.html 404.html
   forge.css forge.js transition.js site.css app.js .nojekyll
   assets code-forge cv elearning_challenge patterns proposals showcase statements
 )

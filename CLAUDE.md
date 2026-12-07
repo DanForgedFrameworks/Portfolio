@@ -9,7 +9,7 @@ Follow every step of that workflow on **every push**, no exceptions.
 
 ## Wiring  <!-- read before moving or renaming anything -->
 - **Repo / branch:** github.com/DanForgedFrameworks/Portfolio · main  (full facts in *Repo facts* below)
-- **Role:** The Forged Frameworks portfolio site — a two-page site (`index.html` main site + `accreditation-quality.html`) plus the standalone `cv/`, on GitHub Pages. The "Choose your path" gateway was retired in Sept 2026.
+- **Role:** The Forged Frameworks portfolio site — a three-page site (`index.html` main site + `more-work.html`, added 7 Dec 2026 + `accreditation-quality.html`) plus the standalone `cv/`, on GitHub Pages. The "Choose your path" gateway was retired in Sept 2026.
 - **Skills here:** /push-build — deploys a versioned `github-deploy` bundle (reads `.claude/skill-config/push-build.md`).  ·  /adaptable-cv — regenerates the standalone `cv/` launcher (reads its deploy facts from the same file).  ·  /portfolio-showcase — places exhibits under `showcase/`.
 - **Load-bearing** (never move/rename without updating the skill via /skill-evolve):
   - `.claude/skill-config/push-build.md` — the *Deploy config*, moved out of this file on 2026-10-13: parsed by /push-build, read by /adaptable-cv and /portfolio-showcase (keep filenames lowercase)
@@ -99,12 +99,20 @@ GitHub Pages on Linux is **case-sensitive**. Always use lowercase filenames:
 
 ## Design-first order (16 Sept 2026, owner decision; keep if the page is rebuilt)
 
-The main page leads with the craft and follows with the tool. Section order: Hero > Problem > About >
-Asides > Range > Numbers > Case studies > Catalyst stages > Artefacts > Sectors > Ethos > Testimonials
-> Working together > Contact. The hero lead opens in the first person and names the owner: Forged
+The main page leads with the craft and follows with the tool. **Slim home (owner, 7 Dec 2026, shape "B2"
+after an independent review found the page too long):** Hero (headline only) > About (with the Email me
+and See the work buttons) > Asides > Case studies (four lead cases, then the New-drug launch, Perpetual
+Notepad and "See all the work" cards) > Method (the design panel) > Numbers > Catalyst stages >
+Testimonials (shortest first) > Working together > Contact. Everything else moved, not cut, to
+`more-work.html`: the LMS, Prevent, Lab Management and Microbiology cards, the Codex rail and Rise links,
+Range, Problem, Artefacts, Sectors and accessibility, Ethos. The decisions and their reasons are in the
+private `FFW Portfolio\handoffs\2026-12-06-portfolio-review.md`. (Was: Hero > Problem > About > Asides >
+Range > Numbers > Case studies > Catalyst stages > Artefacts > Sectors > Ethos > Testimonials > Working
+together > Contact.) The hero lead opens in the first person and names the owner: Forged
 Frameworks is one person and the tools he built, said in the first screen rather than 64% down. Nav order matches: Work first, Catalyst second.
 
-- **The hero's right column is the `.design-panel`** (five method lines drawn from the learning-aide
+- **The design panel is its own "Method" section after the work** (since 7 Dec 2026; before that it was
+  the hero's right column). **The `.design-panel`** (five method lines drawn from the learning-aide
   engine: feedback that teaches, formats chosen by the content, nothing hidden behind a click, chunked
   and signposted, consistent across a module). It is not the terminal any more.
 - **The terminal (`.forge`: tracker, `#termLog`, caption, `#forgeScript`) lives in the Catalyst
@@ -167,7 +175,7 @@ Each page has **two** Motion buttons, one in the header nav and one in the foote
 `data-bg-toggle` (a visible pause control near the moving content, not only at the foot of a long page):
 
 ```bash
-grep -c "data-bg-toggle" index.html accreditation-quality.html   # 2 2
+grep -c "data-bg-toggle" index.html more-work.html accreditation-quality.html   # 2 2 2
 ```
 
 The label is set by `FFBackground.paint()` in `transition.js`, **not** by the page. It reads

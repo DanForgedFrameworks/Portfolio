@@ -27,7 +27,9 @@
      which sets 'ff-to-gateway') restores it. A link with a #section still wins.
      Runs before the reveals prime, so they measure from the restored position. */
   var RETURN_KEY = 'ff-return';
-  var isSite = !!document.getElementById('forgeLine');
+  /* The home page is the one with the Catalyst section (since 7 Dec 2026 the Artefacts #forgeLine
+     lives on more-work.html, so it can no longer mark the home page) */
+  var isSite = !!document.getElementById('catalyst');
   function store(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function drop(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
