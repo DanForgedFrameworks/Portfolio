@@ -40,6 +40,18 @@ permission record is in the owner's private register, `FFW Portfolio\showcase-re
 Masters, generator and the other cuts: `OnlyCells\interactive-case\case-202610\working\outputs\
 teaser-2026-09-20\`.
 
+### `learning-design-cpd/` — free taster CPD for learning designers
+One page, `index.html`, added 15 Dec 2026 (owner: "go live on the mini/taster CPD"). Three free
+units on the research behind design choices (cognitive load; words and pictures; what a picture is
+for), then a "Unit 4 onwards" panel that asks people to get in touch. Self-contained: inline CSS and
+script, no images, Google Fonts only. **Not linked from `index.html`**; it is shared by its own URL.
+
+It is **built, not hand-edited**: sources and `build.py` are in
+`FFW Portfolio\showcase-work\learning-design-cpd\` (outside this repo). Edit `unit2.html`,
+`unit3.html`, `page.js` or the unit 1 base there, run `python build.py`, then `leak_check.py` on the
+output. Every research claim was checked against the source linked beside it on 14 to 15 Dec 2026;
+figures that could not be confirmed at source were left out.
+
 ### Archived 2026-10-13: `ffw-activity-demo/` and `../portfolio-cut/`
 Both were untracked and are no longer in this repo (owner ruling, 2026-10-13). They now sit outside
 it, intact, in `FFW Portfolio\_archive\ffw-activity-demo-2026-10-13\` and

@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The evidence behind design choices: free taster CPD for learning designers</title>
+<meta name="description" content="A free taster: three short CPD units on the research behind digital learning design choices. Three units: cognitive load, words and pictures, and what a picture is for.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+  :root { --paper:#fcfbf9; --soft:#f5ede6; --ink:#2c3e50; --muted:#5f6e6f; --line:#e4ddd5; --copper:#bc6c3c; --copper-hot:#a05b32; --copper-deep:#8a4e2b; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 72px; }
+  h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 6vw, 2.7rem); margin: 6px 0 8px; }
+  h2 { font-size: 1.6rem; margin: 0 0 6px; }
+  h3 { font-size: 1.2rem; margin: 36px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+  p { margin: 0 0 14px; max-width: 65ch; }
+  ol, ul { padding-left: 1.3em; margin: 0 0 14px; } li { margin-bottom: 8px; max-width: 62ch; }
+  a { color: var(--copper-hot); overflow-wrap: anywhere; }
+  a:hover { color: var(--copper-deep); }
+  :focus-visible { outline: 3px solid var(--copper-hot); outline-offset: 3px; border-radius: 4px; }
+  .label { font: 700 13px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .title { padding-bottom: 16px; border-bottom: 3px solid var(--copper); margin-bottom: 20px; }
+  .units { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 28px; }
+  .units li { margin: 0; }
+  .units a, .units span { display: block; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; font-weight: 700; min-height: 44px; }
+  .units a:hover { background: var(--soft); }
+  .units span { color: var(--muted); font-weight: 400; }
+  .note { background: var(--soft); border-radius: 8px; padding: 14px 16px; margin: 0 0 16px; }
+  .note > :last-child { margin-bottom: 0; }
+  .answer { border-left: 4px solid var(--copper); padding: 4px 0 4px 16px; margin: 14px 0 16px; }
+  .answer > :last-child { margin-bottom: 0; }
+  button { font: inherit; font-weight: 700; min-height: 44px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--copper-hot); background: var(--copper-hot); color: #fff; cursor: pointer; }
+  button:hover { background: var(--copper-deep); border-color: var(--copper-deep); }
+  button[disabled] { background: var(--paper); color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+  button.quiet { background: var(--paper); color: var(--copper-hot); }
+  button.quiet:hover { background: var(--soft); }
+  fieldset { border: 0; padding: 0; margin: 0 0 12px; }
+  legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+  .choice { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .choice label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: #fff; }
+  .choice input { width: 20px; height: 20px; accent-color: var(--copper-hot); }
+  label.field { display: block; font-weight: 700; margin: 12px 0 6px; }
+  textarea { display: block; width: 100%; min-height: 76px; font: inherit; color: inherit; padding: 10px 12px; border: 1px solid #8f9a9b; border-radius: 8px; background: #fff; resize: vertical; }
+  .hint { color: var(--muted); font-size: 16px; }
+  .figure { margin: 18px 0; }
+  .figure svg { display: block; width: 100%; height: auto; }
+  .pair { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 620px) { .pair { grid-template-columns: 1fr 1fr; } }
+  .figure figcaption { color: var(--muted); font-size: 16px; margin-top: 8px; }
+  figure { margin: 0; }
+  .loads { list-style: none; padding: 0; }
+  .loads li { padding: 12px 0; border-top: 1px solid var(--line); max-width: none; }
+  .loads b { display: block; }
+  .steps { list-style: none; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; padding: 12px 0 12px 48px; border-top: 1px solid var(--line); position: relative; max-width: none; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 16px; }
+  .steps b { display: block; }
+  .q { padding: 14px 0; border-top: 1px solid var(--line); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .status { color: var(--muted); font-size: 16px; }
+  .contact { margin-top: 48px; padding: 24px 20px; background: var(--ink); color: #fff; border-radius: 12px; }
+  .contact h2, .contact p { color: #fff; }
+  .contact .label { color: #d5dcdd; }
+  .contact a.btn { display: inline-block; min-height: 44px; padding: 10px 18px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; margin: 4px 8px 4px 0; }
+  .contact a.btn:hover { background: var(--soft); }
+  .contact :focus-visible { outline-color: #fff; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+  article + article { margin-top: 56px; padding-top: 28px; border-top: 3px solid var(--copper); }
+  article { scroll-margin-top: 12px; }
+  h4 { font-size: 1rem; margin: 20px 0 0; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .choice.stack { flex-direction: column; }
+  .pair { align-items: start; }
+  .pair .figure { margin: 8px 0; }
+  .acc { border-top: 1px solid var(--line); }
+  .acc summary { cursor: pointer; font-weight: 700; padding: 10px 4px; min-height: 44px; }
+  .acc p { margin: 0 0 10px 4px; }
+  ol.plain { margin-top: 10px; }
+  ol.plain li { margin-bottom: 4px; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { button, .units, .contact a.btn { display: none; } [hidden] { display: block !important; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="title">
+    <div class="label">Free taster CPD · for learning designers</div>
+    <h1>The evidence behind design choices</h1>
+    <p>Short units on the research behind digital learning design. Each one asks you to guess first, explains the idea, shows a worked example, then lets you try it on your own work.</p>
+  </div>
+
+  <nav aria-label="Units">
+    <ul class="units">
+      <li><a href="#unit-1">Unit 1: Cognitive load</a></li>
+      <li><a href="#unit-2">Unit 2: Words and pictures</a></li>
+      <li><a href="#unit-3">Unit 3: What is this picture for?</a></li>
+      <li><a href="#more">Unit 4 onwards</a></li>
+    </ul>
+  </nav>
+
+  <div class="note">
+    <p><b>How to use a unit.</b> Work down the page in order. Make your guess before you read on, because a guess you commit to helps you remember the answer. Nothing you type leaves this page, and it is cleared when you close it.</p>
+  </div>
+
+  <article id="unit-1" aria-labelledby="u1-title">
+    <div class="label">Unit 1</div>
+    <h2 id="u1-title">Cognitive load: where the effort goes</h2>
+
+    <!-- 1. Predict first -->
+    <h3 id="u1-predict">Guess first</h3>
+    <form data-predict="predict-answer" novalidate>
+      <fieldset>
+        <legend>One paragraph has 90 words. A second paragraph has 60 words. Can the shorter one be harder to learn from?</legend>
+        <div class="choice">
+          <label><input type="radio" name="guess" value="Yes"> Yes</label>
+          <label><input type="radio" name="guess" value="No"> No</label>
+        </div>
+      </fieldset>
+      <label class="field" for="guess-why">Your one reason <span class="hint">(optional)</span></label>
+      <textarea id="guess-why"></textarea>
+      <div class="row">
+        <button type="submit" data-needs-js>Lock in my guess</button>
+        <span class="status" role="status"></span>
+      </div>
+    </form>
+
+    <div class="answer" id="predict-answer" data-reveal>
+      <p><b>Yes, it can.</b> The number of words is not the measure. What matters is how many ideas you must hold in your head together to make sense of the content.</p>
+    </div>
+
+    <!-- 2. The idea -->
+    <h3>The idea in plain words</h3>
+    <p><b>Working memory</b> is where you hold and handle new information. It is small and short-lived for anything new. Those limits almost vanish for knowledge you already hold in long-term memory. An expert reads a control chart as one thing. A novice reads it as several.</p>
+    <p>Cognitive load theory splits the effort of learning into kinds.</p>
+    <ul class="loads">
+      <li><b>Intrinsic load</b>The effort that comes from the content itself, measured against what the learner already knows.</li>
+      <li><b>Extraneous load</b>The effort that comes from how the content is presented, and from what the task makes the learner do. This is the one design controls.</li>
+      <li><b>Germane load</b>The working memory the learner gives to the intrinsic load. In 2019 the theory's authors revised this. They now treat it as attention moved from extraneous work to intrinsic work, not a third load added on top.</li>
+    </ul>
+    <p><b>Element interactivity</b> is the key measure. It is the number of pieces the learner must hold in mind together. Word count does not measure it.</p>
+
+    <figure class="figure">
+      <div class="pair">
+        <svg viewBox="0 0 350 300" role="img" aria-label="90 words holding ten separate facts: ten dots with no lines between them. Hold one at a time. Lower load.">
+        <rect x="1" y="1" width="348" height="298" rx="12" fill="#fff" stroke="#e4ddd5"/>
+        <text x="175" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#2c3e50">90 words</text>
+        <text x="175" y="64" text-anchor="middle" font-size="18" fill="#2c3e50">Ten separate facts</text>
+        <g fill="#5f6e6f">
+          <circle cx="70" cy="120" r="11"/><circle cx="122" cy="120" r="11"/><circle cx="175" cy="120" r="11"/><circle cx="228" cy="120" r="11"/><circle cx="280" cy="120" r="11"/>
+          <circle cx="70" cy="180" r="11"/><circle cx="122" cy="180" r="11"/><circle cx="175" cy="180" r="11"/><circle cx="228" cy="180" r="11"/><circle cx="280" cy="180" r="11"/>
+        </g>
+        <text x="175" y="246" text-anchor="middle" font-size="18" fill="#2c3e50">Hold one at a time</text>
+        <text x="175" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="#2c3e50">Lower load</text>
+        </svg>
+        <svg viewBox="0 0 350 300" role="img" aria-label="60 words holding six linked ideas: six dots, each joined to all the others. Hold all six together. Higher load.">
+        <rect x="1" y="1" width="348" height="298" rx="12" fill="#fff" stroke="#e4ddd5"/>
+        <text x="175" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#2c3e50">60 words</text>
+        <text x="175" y="64" text-anchor="middle" font-size="18" fill="#2c3e50">Six linked ideas</text>
+        <g stroke="#bc6c3c" stroke-width="2.5">
+          <line x1="175" y1="92" x2="237" y2="121"/><line x1="175" y1="92" x2="237" y2="179"/><line x1="175" y1="92" x2="175" y2="208"/><line x1="175" y1="92" x2="113" y2="179"/><line x1="175" y1="92" x2="113" y2="121"/>
+          <line x1="237" y1="121" x2="237" y2="179"/><line x1="237" y1="121" x2="175" y2="208"/><line x1="237" y1="121" x2="113" y2="179"/><line x1="237" y1="121" x2="113" y2="121"/>
+          <line x1="237" y1="179" x2="175" y2="208"/><line x1="237" y1="179" x2="113" y2="179"/><line x1="237" y1="179" x2="113" y2="121"/>
+          <line x1="175" y1="208" x2="113" y2="179"/><line x1="175" y1="208" x2="113" y2="121"/>
+          <line x1="113" y1="179" x2="113" y2="121"/>
+        </g>
+        <g fill="#2c3e50">
+          <circle cx="175" cy="92" r="11"/><circle cx="237" cy="121" r="11"/><circle cx="237" cy="179" r="11"/><circle cx="175" cy="208" r="11"/><circle cx="113" cy="179" r="11"/><circle cx="113" cy="121" r="11"/>
+        </g>
+        <text x="175" y="246" text-anchor="middle" font-size="18" fill="#2c3e50">Hold all six together</text>
+        <text x="175" y="274" text-anchor="middle" font-size="18" font-weight="700" fill="#2c3e50">Higher load</text>
+        </svg>
+      </div>
+      <figcaption>The word counts are an example, not a research result. The point is the links: ideas that depend on each other must be held together.</figcaption>
+    </figure>
+
+    <!-- 3. Evidence -->
+    <h3>The evidence, and how strong it is</h3>
+    <ul>
+      <li><b>Strength: high for the core claims.</b> The theory rests on several decades of experiments. Its authors reviewed them in 2019 and listed the named effects, such as the worked example effect and the expertise reversal effect.</li>
+      <li><b>Setting: mostly school and university learners.</b> Much less of the research used working adults, so treat it as a direction, not a forecast for your learners.</li>
+      <li><b>Contested: the three-way split.</b> Its own authors have redrawn it, so treat the three kinds of load as a model. The same review also reports newer evidence that working memory tires after effort and recovers after rest.</li>
+    </ul>
+    <p class="hint">Source: Sweller, van Merriënboer and Paas (2019), <a href="https://doi.org/10.1007/s10648-019-09465-5">Cognitive Architecture and Instructional Design: 20 Years Later</a>, Educational Psychology Review. Free to read.</p>
+
+    <!-- 4. What it changes -->
+    <h3>What it changes in a build</h3>
+    <ol>
+      <li><b>Count the ideas, not the words</b>, when you judge whether a topic is heavy.</li>
+      <li><b>Teach the pieces first, then the whole</b>, where many ideas depend on each other.</li>
+      <li><b>Cut before you add.</b> Words far from their picture, repeated instructions and ornamental motion all cost attention.</li>
+      <li><b>Break long runs into short steps</b> that the learner moves through at their own pace.</li>
+      <li><b>Remember who is learning.</b> The same screen is heavy early in a course and light late in it, because by then the learner owns more of the pieces.</li>
+    </ol>
+
+    <!-- 5. Worked example -->
+    <h3>A worked example</h3>
+    <p>The content is one paragraph. It explains how to judge a quality control result before a laboratory releases a run of patient results.</p>
+    <div data-worked>
+    <ol class="steps">
+      <li><b>List what the learner must hold together.</b>The control value. The target mean. The standard deviation. The rule being applied. The previous control result. The action that follows. That is six pieces, and each depends on the others.</li>
+      <li><b>Find the pieces the learner already owns.</b>For this learner, mean and standard deviation are secure. That leaves four new pieces that interact.</li>
+      <li><b>Teach the pieces before the whole.</b>The first screen defines the rule on its own, with one plotted example. The second shows the rule applied to a single result. The third adds the previous result and the action.</li>
+      <li><b>Remove the extra effort.</b>The chart and its explanation sat in separate places. Put the explanation on the chart as labels.</li>
+      <li><b>Check nothing was changed.</b>The wording is the same. Only the order and the grouping changed.</li>
+    </ol>
+    <div class="row">
+      <button type="button" class="quiet" data-next hidden>Show the next step</button>
+      <span class="status" role="status"></span>
+    </div>
+    <div class="answer" data-result>
+      <p><b>The result.</b> The same words, in three steps of two or three pieces each, where there was one step of six.</p>
+    </div>
+
+    </div>
+
+    <!-- 6. Try it -->
+    <h3>Try it on your own work</h3>
+    <p>Pick one paragraph or screen from something you are building that you sense is heavy.</p>
+    <form data-notes="Cognitive load: my notes" novalidate>
+      <label class="field" for="t1">Pieces the learner must hold together</label>
+      <textarea id="t1" data-note="Pieces the learner must hold together"></textarea>
+      <label class="field" for="t2">Pieces they already own from earlier</label>
+      <textarea id="t2" data-note="Pieces they already own from earlier"></textarea>
+      <label class="field" for="t3">New pieces that interact (the real load)</label>
+      <textarea id="t3" data-note="New pieces that interact (the real load)"></textarea>
+      <label class="field" for="t4">How you would teach the pieces, then combine them</label>
+      <textarea id="t4" data-note="How you would teach the pieces, then combine them"></textarea>
+      <label class="field" for="t5">Extra effort you can remove</label>
+      <textarea id="t5" data-note="Extra effort you can remove"></textarea>
+      <div class="row">
+        <button type="button" class="quiet" data-copy data-needs-js>Copy my notes</button>
+        <span class="status" role="status"></span>
+      </div>
+    </form>
+    <div class="note" style="margin-top:16px">
+      <p><b>A rule of thumb.</b> If four or more new pieces interact, break it into steps. Four is a working guide for this unit, not a research threshold.</p>
+    </div>
+
+    <!-- 7. Retrieval -->
+    <h3>Check what stuck</h3>
+    <p>Answer from memory first. Then show the answer and compare.</p>
+    <div class="q">
+      <label class="field" for="q1">1. Name the three kinds of load. Which one does design control directly?</label>
+      <textarea id="q1" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="a1" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="a1" data-reveal><p>Intrinsic, extraneous and germane. Design controls extraneous load directly. It can manage intrinsic load through the order of the content and by breaking it into steps.</p></div>
+    </div>
+    <div class="q">
+      <label class="field" for="q2">2. What is element interactivity, and why is word count a poor stand-in for it?</label>
+      <textarea id="q2" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="a2" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="a2" data-reveal><p>It is the number of pieces that must be held in mind together. A short passage can pack in many pieces that depend on each other, and a long one can list separate facts.</p></div>
+    </div>
+    <div class="q">
+      <label class="field" for="q3">3. Why can the same screen be heavy early in a course and light late in it?</label>
+      <textarea id="q3" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="a3" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="a3" data-reveal><p>Load depends on what the learner already knows. Once pieces are stored in long-term memory, several of them act as one.</p></div>
+    </div>
+    <p class="hint">Come back tomorrow and answer the three questions again without looking. A day's gap helps it stick.</p>
+  </article>
+
+  <article id="unit-2" aria-labelledby="u2-title">
+    <div class="label">Unit 2</div>
+    <h2 id="u2-title">Words and pictures: which principles hold up</h2>
+
+    <h3>Guess first</h3>
+    <form data-predict="u2-answer" novalidate>
+      <fieldset>
+        <legend>You have a diagram of an instrument with five parts. Which version teaches better?</legend>
+        <div class="choice stack">
+          <label><input type="radio" name="u2-guess" value="A"> A: the diagram, with a click-to-open list of the parts below it</label>
+          <label><input type="radio" name="u2-guess" value="B"> B: the same diagram, with the five names written on the picture</label>
+        </div>
+      </fieldset>
+      <label class="field" for="u2-why">Your reason, in a few words <span class="hint">(optional)</span></label>
+      <textarea id="u2-why"></textarea>
+      <div class="row">
+        <button type="submit" data-needs-js>Lock in my guess</button>
+        <span class="status" role="status"></span>
+      </div>
+    </form>
+
+    <div id="u2-answer" data-reveal>
+      <div class="answer">
+        <p><b>B teaches better.</b> The reason is called spatial contiguity: put the words next to the part of the picture they describe. In version A you hold a name in your head while you hunt for the part. That hunt is wasted effort.</p>
+      </div>
+      <p>Try both. In A, find the part that sharpens the image.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="scope">
+            <rect x="110" y="250" width="140" height="18" rx="6" fill="#2c3e50"/>
+            <rect x="215" y="80" width="16" height="172" fill="#2c3e50"/>
+            <rect x="160" y="95" width="60" height="14" fill="#2c3e50"/>
+            <rect x="138" y="68" width="28" height="84" rx="3" fill="#5f6e6f"/>
+            <rect x="142" y="44" width="20" height="26" rx="3" fill="#2c3e50"/>
+            <rect x="143" y="150" width="18" height="26" fill="#2c3e50"/>
+            <rect x="104" y="192" width="118" height="10" rx="2" fill="#2c3e50"/>
+            <rect x="137" y="234" width="30" height="16" rx="5" fill="#bc6c3c"/>
+            <circle cx="223" cy="172" r="13" fill="#bc6c3c" stroke="#fff" stroke-width="2"/>
+          </g>
+        </defs>
+      </svg>
+      <div class="pair">
+        <figure class="figure">
+          <svg viewBox="0 0 350 300" role="img" aria-label="Version A. A simple microscope drawing with the parts marked 1 to 5 and no names on it.">
+            <rect x="1" y="1" width="348" height="298" rx="12" fill="#fff" stroke="#e4ddd5"/>
+            <use href="#scope"/>
+            <g font-size="16" font-weight="700" fill="#2c3e50" text-anchor="middle">
+              <text x="100" y="62">1</text><text x="100" y="169">2</text><text x="80" y="203">3</text><text x="100" y="248">4</text><text x="262" y="178">5</text>
+            </g>
+            <g stroke="#5f6e6f" stroke-width="1.5">
+              <line x1="110" y1="57" x2="140" y2="57"/><line x1="110" y1="164" x2="141" y2="164"/><line x1="90" y1="197" x2="102" y2="197"/><line x1="110" y1="243" x2="135" y2="243"/><line x1="238" y1="172" x2="252" y2="172"/>
+            </g>
+          </svg>
+          <figcaption><b>Version A.</b> Names and jobs are in the list below.</figcaption>
+          <details class="acc"><summary>Part 1</summary><p><b>Eyepiece.</b> The lens you look through.</p></details>
+          <details class="acc"><summary>Part 2</summary><p><b>Objective lens.</b> The lens nearest the sample.</p></details>
+          <details class="acc"><summary>Part 3</summary><p><b>Stage.</b> Holds the slide.</p></details>
+          <details class="acc"><summary>Part 4</summary><p><b>Light source.</b> Shines light up through the sample.</p></details>
+          <details class="acc"><summary>Part 5</summary><p><b>Focus knob.</b> Sharpens the image.</p></details>
+        </figure>
+        <figure class="figure">
+          <svg viewBox="0 0 350 300" role="img" aria-label="Version B. The same microscope drawing with each name written beside its part: eyepiece, objective lens, stage, light source and focus knob.">
+            <rect x="1" y="1" width="348" height="298" rx="12" fill="#fff" stroke="#e4ddd5"/>
+            <use href="#scope"/>
+            <g font-size="16" font-weight="700" fill="#2c3e50">
+              <text x="132" y="62" text-anchor="end">Eyepiece</text>
+              <text x="132" y="169" text-anchor="end">Objective lens</text>
+              <text x="94" y="203" text-anchor="end">Stage</text>
+              <text x="126" y="248" text-anchor="end">Light source</text>
+              <text x="246" y="178">Focus knob</text>
+            </g>
+          </svg>
+          <figcaption><b>Version B.</b> The names sit on the picture.</figcaption>
+          <ol class="plain">
+            <li><b>Eyepiece.</b> The lens you look through.</li>
+            <li><b>Objective lens.</b> The lens nearest the sample.</li>
+            <li><b>Stage.</b> Holds the slide.</li>
+            <li><b>Light source.</b> Shines light up through the sample.</li>
+            <li><b>Focus knob.</b> Sharpens the image.</li>
+          </ol>
+        </figure>
+      </div>
+    </div>
+
+    <h3>The idea in plain words</h3>
+    <p>Richard Mayer's theory of multimedia learning makes three assumptions.</p>
+    <ul>
+      <li>People take in words and pictures through two separate channels.</li>
+      <li>Each channel holds only a little at once.</li>
+      <li>Learning needs active work: picking out what matters, organising it, and joining it to what you know.</li>
+    </ul>
+    <p>From these come design principles. Each one does one job.</p>
+    <h4>Use both channels</h4>
+    <ul class="loads">
+      <li><b>Multimedia</b>Words with a picture that explains beat words alone.</li>
+    </ul>
+    <h4>Cut wasted effort</h4>
+    <ul class="loads">
+      <li><b>Coherence</b>Take out material that does not serve the goal.</li>
+      <li><b>Signalling</b>Point to what matters: labels, arrows, headings, emphasis.</li>
+      <li><b>Spatial contiguity</b>Put words next to the part of the picture they describe.</li>
+      <li><b>Temporal contiguity</b>Show the picture and say the matching words at the same time.</li>
+      <li><b>Redundancy</b>Do not repeat narration as on-screen text over a graphic.</li>
+    </ul>
+    <h4>Manage hard content</h4>
+    <ul class="loads">
+      <li><b>Segmenting</b>Break the lesson into parts the learner moves through at their own pace.</li>
+      <li><b>Pre-training</b>Teach the names and features of the key parts first.</li>
+      <li><b>Modality</b>With a graphic, spoken words can beat printed words.</li>
+    </ul>
+    <h4>Encourage effort</h4>
+    <ul class="loads">
+      <li><b>Personalisation</b>Conversational wording beats formal wording.</li>
+    </ul>
+
+    <h3>The evidence, and how strong it is</h3>
+    <div class="note">
+      <p><b>Reading the numbers.</b> An effect size, written <i>d</i>, is the gap between two groups. As a rough guide, 0.2 is small, 0.5 is medium and 0.8 is large.</p>
+    </div>
+    <ul>
+      <li><b>Strength: high overall, and uneven by principle.</b> Noetel and colleagues (2022) pooled 29 reviews covering 1,189 studies and 78,177 participants. Eleven design principles showed positive effects on learning. The largest benefits were for captioning second-language video, temporal and spatial contiguity, and signalling.</li>
+      <li><b>Size, with a warning.</b> Mayer's own 2023 summary gives median effects from laboratory tests: spatial contiguity at <i>d</i> = 0.82 (9 of 9 tests) and signalling at <i>d</i> = 0.70 (26 of 28 tests). He says himself that "most of the supporting research involves short-term laboratory studies". Expect smaller gains in real courses.</li>
+      <li><b>Setting matters.</b> Noetel found that good design mattered more for complex material. It also mattered more where the pace is set for the learner, such as a lecture, than where learners set their own pace, such as a website. Most e-learning is self-paced, so the principles still apply, with smaller expected effects.</li>
+      <li><b>Contested: redundancy and modality.</b> Redundancy was the weakest principle in Mayer's summary, at <i>d</i> = 0.10 with 8 of 12 tests in support. It can shrink or reverse when the learner controls the pace, or when the words are in the learner's second language. For modality, printed words can work better for technical terms and for learner-paced lessons.</li>
+    </ul>
+    <p class="hint">Sources: Mayer (2023), <a href="https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf">Research-based principles for designing multimedia instruction</a>, free to read. Noetel and colleagues (2022), <a href="https://doi.org/10.3102/00346543211052329">Multimedia design for learning</a>, Review of Educational Research. The summary is free; the full paper is behind a paywall, so no figures are quoted beyond its summary.</p>
+
+    <h3>What it changes in a build</h3>
+    <ol>
+      <li><b>Weigh up a picture that explains</b> before you settle on text.</li>
+      <li><b>Put the words on the picture.</b> A caption far below, or a click-to-open list beside it, splits them apart.</li>
+      <li><b>Signal sparingly.</b> Mayer notes that signalling works best when there is not much of it.</li>
+      <li><b>Keep transcripts and captions with audio.</b> The evidence for removing them is weak, and they are an accessibility support.</li>
+      <li><b>Teach the names of the parts before the mechanism.</b> It is the same move as "pieces first, then the whole" in Unit 1.</li>
+      <li><b>Spend most of your design effort on the hardest content.</b> That is where it matters most.</li>
+    </ol>
+
+    <h3>A worked example</h3>
+    <p>The content is five parts of an instrument. Each has a name and one sentence on what it does. Should it be a click-to-open list, or a labelled diagram?</p>
+    <div data-worked>
+      <ol class="steps">
+        <li><b>Name the shape of the content.</b>Parts, each with a place on the object. That points to a labelled picture first.</li>
+        <li><b>Test the click-to-open list.</b>The words and the picture are apart, so spatial contiguity fails. The learner needs all five parts, so hiding four at a time serves no purpose.</li>
+        <li><b>Test the labelled diagram.</b>Each name sits on its part, so contiguity holds. The label also works as a signal.</li>
+        <li><b>Choose between two labelled forms.</b>A plain diagram prints all five names on the image. A click-to-reveal diagram hides each name behind a marker, which suits images where printed labels would clutter.</li>
+        <li><b>Decide.</b>Five short names fit on the image. Use the plain labelled diagram, with the five sentences directly beneath in the same order.</li>
+        <li><b>Go one better.</b>Show the diagram without labels first. Ask which part does a named job. Then reveal the labels.</li>
+      </ol>
+      <div class="row">
+        <button type="button" class="quiet" data-next hidden>Show the next step</button>
+        <span class="status" role="status"></span>
+      </div>
+      <div class="answer" data-result>
+        <p><b>The result.</b> Nothing is hidden that the learner needs, and every word sits beside the thing it describes.</p>
+      </div>
+    </div>
+
+    <h3>Try it on your own work</h3>
+    <p>Find one screen where a picture and its explanation sit apart.</p>
+    <form data-notes="Words and pictures: my notes" novalidate>
+      <label class="field" for="u2-t1">The shape of the content</label>
+      <textarea id="u2-t1" data-note="The shape of the content"></textarea>
+      <label class="field" for="u2-t2">Are the words next to what they describe?</label>
+      <textarea id="u2-t2" data-note="Are the words next to what they describe?"></textarea>
+      <label class="field" for="u2-t3">Does the learner need all of it, or one part at a time?</label>
+      <textarea id="u2-t3" data-note="Does the learner need all of it, or one part at a time?"></textarea>
+      <label class="field" for="u2-t4">Could the labels print on the image without clutter?</label>
+      <textarea id="u2-t4" data-note="Could the labels print on the image without clutter?"></textarea>
+      <label class="field" for="u2-t5">What you would change</label>
+      <textarea id="u2-t5" data-note="What you would change"></textarea>
+      <div class="row">
+        <button type="button" class="quiet" data-copy data-needs-js>Copy my notes</button>
+        <span class="status" role="status"></span>
+      </div>
+    </form>
+    <div class="note" style="margin-top:16px">
+      <p><b>A rule of thumb.</b> If the learner needs all of it, do not hide any of it.</p>
+    </div>
+
+    <h3>Check what stuck</h3>
+    <p>Answer from memory first. Then show the answer and compare.</p>
+    <div class="q">
+      <label class="field" for="u2-q1">1. Which three had the largest benefits in Noetel's overview?</label>
+      <textarea id="u2-q1" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="u2-a1" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="u2-a1" data-reveal><p>Captioning second-language video, temporal and spatial contiguity, and signalling.</p></div>
+    </div>
+    <div class="q">
+      <label class="field" for="u2-q2">2. Why should you expect smaller effects in a self-paced course than in the laboratory studies?</label>
+      <textarea id="u2-q2" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="u2-a2" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="u2-a2" data-reveal><p>The studies were mostly short and laboratory based. Design also mattered more where the pace was set for the learner than where learners set their own.</p></div>
+    </div>
+    <div class="q">
+      <label class="field" for="u2-q3">3. Give one reason not to remove on-screen text when audio is present.</label>
+      <textarea id="u2-q3" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="u2-a3" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="u2-a3" data-reveal><p>Any one of these. The redundancy effect is weak. It can reverse when the learner controls the pace. It can reverse for people learning in a second language. The text is an accessibility support.</p></div>
+    </div>
+  </article>
+
+  <article id="unit-3" aria-labelledby="u3-title">
+    <div class="label">Unit 3</div>
+    <h2 id="u3-title">What is this picture for? Picture jobs and seductive details</h2>
+
+    <h3>Guess first</h3>
+    <form data-predict="u3-answer" novalidate>
+      <fieldset>
+        <legend>A topic on sample contamination opens with a striking photo of a famous polluted river. The photo is interesting, and only loosely related. What does it do to learning?</legend>
+        <div class="choice stack">
+          <label><input type="radio" name="u3-guess1" value="helps"> It helps</label>
+          <label><input type="radio" name="u3-guess1" value="no difference"> It makes no difference</label>
+          <label><input type="radio" name="u3-guess1" value="reduces"> It reduces it</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Does your answer change if a caption says "background interest only"?</legend>
+        <div class="choice">
+          <label><input type="radio" name="u3-guess2" value="yes"> Yes</label>
+          <label><input type="radio" name="u3-guess2" value="no"> No</label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <button type="submit" data-needs-js>Lock in my guesses</button>
+        <span class="status" role="status"></span>
+      </div>
+    </form>
+
+    <div class="answer" id="u3-answer" data-reveal>
+      <p><b>It probably reduces learning a little.</b> People remember less of the content the photo sits beside.</p>
+      <p><b>And yes, the caption changes it.</b> In studies where learners were told the detail was not relevant, the loss disappeared.</p>
+    </div>
+
+    <h3>The idea in plain words</h3>
+    <p>Pictures beside text can be sorted by the job they do. The five jobs below come from Joel Levin's work, and Carney and Levin's 2002 review is the one most people cite.</p>
+    <ul class="loads">
+      <li><b>Decorational</b>Makes the page attractive. It shares no content with the text. <i>It does not teach.</i></li>
+      <li><b>Representational</b>Shows the thing the text describes.</li>
+      <li><b>Organisational</b>Shows structure: steps, a map, a family tree.</li>
+      <li><b>Interpretational</b>Makes something abstract or hard easier to grasp.</li>
+      <li><b>Transformational</b>Turns the content into a memory aid.</li>
+    </ul>
+    <p>A <b>seductive detail</b> is something interesting but irrelevant to the learning goal. It can be a picture, a story, a joke or a fact. It differs from plain decoration because it pulls attention towards itself.</p>
+
+    <h3>The evidence, and how strong it is</h3>
+    <ul>
+      <li><b>Picture jobs. Strength: moderate.</b> Carney and Levin (2002) is a review of earlier studies. It concludes that carefully constructed illustrations generally improve learning from text. The full paper is behind a paywall, so no figures by job are quoted here.</li>
+      <li><b>Decoration in test questions.</b> Schewior and Lindner (2024) reviewed 62 studies of pictures in test questions. Twelve compared a decorative picture with text only. None found a significant effect on performance. A decorative image on a knowledge check adds nothing.</li>
+      <li><b>Seductive details. Strength: high for the direction.</b> Sundararajan and Adesope (2020) pooled 58 studies with more than 7,500 students. Learners given seductive details scored lower.</li>
+      <li><b>When it is worse.</b> The harm was larger when the detail sat next to a relevant diagram, and when it stayed on screen the whole time. It was also larger on paper than on screen.</li>
+      <li><b>When it goes away.</b> Kienitz, Krebs and Eitel (2023) ran an online experiment with 247 people. Seductive photos lowered recall. Telling learners the photos were not relevant made that loss disappear. The paper cites two earlier studies that found the same.</li>
+      <li><b>Setting.</b> Most studies used learning sessions of 6 to 12 minutes, and measured learning only.</li>
+      <li><b>Contested.</b> Whether the interest gained ever outweighs the cost. The pooled studies did not measure enjoyment or motivation, and the authors say that needs more research.</li>
+    </ul>
+    <p class="hint">Sources: Carney and Levin (2002), <a href="https://doi.org/10.1023/A:1013176309260">Pictorial illustrations still improve students' learning from text</a>, paywalled. Schewior and Lindner (2024), <a href="https://doi.org/10.1007/s10648-024-09883-0">Revisiting picture functions in multimedia testing</a>, free to read. Sundararajan and Adesope (2020), <a href="https://doi.org/10.1007/s10648-020-09522-4">Keep it coherent</a>, paywalled; the figures here come from <a href="https://news.wsu.edu/2020/03/19/seductive-details-inhibit-learning/">the university's own summary</a>. Kienitz, Krebs and Eitel (2023), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10176302/">Seductive details hamper learning even when they do not disrupt</a>, free to read.</p>
+
+    <h3>What it changes in a build</h3>
+    <ol>
+      <li><b>For every image, write its job in one word.</b></li>
+      <li><b>Challenge "it shows the thing" as the default.</b> Ask whether a diagram that explains the hard idea would teach more.</li>
+      <li><b>Take decoration out of knowledge checks</b>, and question it on teaching screens.</li>
+      <li><b>Keep the interesting aside, and label it as optional.</b> Moving it to an "extra reading" section is a design judgement. The labelling is what the research above supports.</li>
+      <li><b>Never put an interesting aside next to the diagram that carries the teaching.</b></li>
+    </ol>
+
+    <h3>A worked example</h3>
+    <p>The content is one topic with four images. Give each image a job, then decide.</p>
+    <div data-worked>
+      <ol class="steps">
+        <li><b>A photo of a modern laboratory, used as a banner.</b>It conveys nothing specific. Job: decorational. Decision: remove.</li>
+        <li><b>A photo of the analyser the text describes.</b>It shows what the equipment looks like. Job: representational. Decision: keep, if learners have not seen one.</li>
+        <li><b>A flow diagram of how a sample is handled.</b>It shows the order of the steps. Job: organisational. Decision: keep, and print the step names on it.</li>
+        <li><b>A photo of a famous polluted river.</b>It adds interest and nothing else. It is a seductive detail. Decision: move it to the extra reading and label it optional.</li>
+        <li><b>Look for the missing image.</b>The hardest part of the topic, how one sample contaminates the next, has no image at all. It needs a diagram that explains more than any of the four.</li>
+      </ol>
+      <div class="row">
+        <button type="button" class="quiet" data-next hidden>Show the next step</button>
+        <span class="status" role="status"></span>
+      </div>
+      <div class="answer" data-result>
+        <p><b>The result.</b> One image removed, one moved, two kept, and one new diagram where the learning is hardest.</p>
+      </div>
+    </div>
+
+    <h3>Try it on your own work</h3>
+    <p>Go through every image in one topic you are building.</p>
+    <form data-notes="What is this picture for: my notes" novalidate>
+      <label class="field" for="u3-t1">Each image, and its job in one word</label>
+      <textarea id="u3-t1" data-note="Each image, and its job in one word"></textarea>
+      <label class="field" for="u3-t2">Images you would remove, or move and label optional</label>
+      <textarea id="u3-t2" data-note="Images you would remove, or move and label optional"></textarea>
+      <label class="field" for="u3-t3">Which part of the topic is hardest?</label>
+      <textarea id="u3-t3" data-note="Which part of the topic is hardest?"></textarea>
+      <label class="field" for="u3-t4">Does that part have an image that explains it?</label>
+      <textarea id="u3-t4" data-note="Does that part have an image that explains it?"></textarea>
+      <div class="row">
+        <button type="button" class="quiet" data-copy data-needs-js>Copy my notes</button>
+        <span class="status" role="status"></span>
+      </div>
+    </form>
+    <div class="note" style="margin-top:16px">
+      <p><b>A rule of thumb.</b> If you cannot finish the sentence "this image is trying to convey…", its job is decoration.</p>
+    </div>
+
+    <h3>Check what stuck</h3>
+    <p>Answer from memory first. Then show the answer and compare.</p>
+    <div class="q">
+      <label class="field" for="u3-q1">1. Name the five picture jobs. Which one does not teach?</label>
+      <textarea id="u3-q1" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="u3-a1" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="u3-a1" data-reveal><p>Decorational, representational, organisational, interpretational and transformational. Decorational does not teach.</p></div>
+    </div>
+    <div class="q">
+      <label class="field" for="u3-q2">2. What separates a seductive detail from plain decoration?</label>
+      <textarea id="u3-q2" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="u3-a2" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="u3-a2" data-reveal><p>A seductive detail is interesting, so it pulls attention away from the content. Plain decoration is simply there.</p></div>
+    </div>
+    <div class="q">
+      <label class="field" for="u3-q3">3. Give one thing that makes the seductive details effect worse, and one that removes it.</label>
+      <textarea id="u3-q3" data-q></textarea>
+      <div class="row"><button type="button" class="quiet" data-show="u3-a3" data-needs-js>Show the answer</button></div>
+      <div class="answer" id="u3-a3" data-reveal><p>Worse: next to a relevant diagram, staying on screen the whole time, or on paper. Removed: telling learners the detail is not relevant.</p></div>
+    </div>
+  </article>
+
+  <section class="contact" id="more" aria-labelledby="more-title">
+    <div class="label">Unit 4 onwards</div>
+    <h2 id="more-title">Want the rest?</h2>
+    <p>Units 1 to 3 are free to use. If you would like the later units, or help applying this to your own content, get in touch.</p>
+    <p>
+      <a class="btn" href="mailto:dan.boyland@forgedframeworks.co.uk?subject=Learning%20design%20CPD">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/daniel-boyland-577b6476/">Message me on LinkedIn</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>Made by Daniel Boyland, <a href="../../index.html">Forged Frameworks</a>. AI helped me research and build this. Each claim was checked against the source named beside it.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var each = function (sel, fn, root) { var l = (root || document).querySelectorAll(sel); for (var i = 0; i < l.length; i++) fn(l[i]); };
+  var byId = function (id) { return document.getElementById(id); };
+
+  // Without this script every answer is simply visible. With it, answers wait for a commitment.
+  each('[data-reveal]', function (el) { el.hidden = true; });
+  function show(el) { el.hidden = false; el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); }
+
+  // Guess first: the answer stays hidden until every question in the form has a guess locked in.
+  each('form[data-predict]', function (form) {
+    var go = form.querySelector('button[type=submit]'), status = form.querySelector('.status');
+    var groups = form.querySelectorAll('fieldset');
+    function picks() { var out = []; for (var i = 0; i < groups.length; i++) { var c = groups[i].querySelector('input:checked'); if (!c) return null; out.push(c.value); } return out; }
+    go.disabled = true;
+    form.addEventListener('change', function () { go.disabled = !picks(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = picks(); if (!p) return;
+      each('input', function (i) { i.disabled = true; }, form);
+      each('textarea', function (t) { t.readOnly = true; }, form);
+      go.disabled = true;
+      status.textContent = 'You guessed: ' + p.join(', then ') + '.';
+      show(byId(form.getAttribute('data-predict')));
+    });
+  });
+
+  // Check what stuck: each answer unlocks once something is typed.
+  each('[data-show]', function (btn) {
+    var box = btn.closest('.q').querySelector('[data-q]');
+    btn.disabled = true;
+    box.addEventListener('input', function () { btn.disabled = box.value.trim() === ''; });
+    btn.addEventListener('click', function () { show(byId(btn.getAttribute('data-show'))); btn.hidden = true; });
+  });
+
+  // Worked example: one step at a time, at the reader's pace.
+  each('[data-worked]', function (w) {
+    var steps = w.querySelector('.steps').children, next = w.querySelector('[data-next]');
+    var result = w.querySelector('[data-result]'), status = w.querySelector('.status'), at = 1;
+    for (var s = 1; s < steps.length; s++) steps[s].hidden = true;
+    result.hidden = true; next.hidden = false;
+    status.textContent = 'Step 1 of ' + steps.length;
+    next.addEventListener('click', function () {
+      if (at < steps.length) { steps[at].hidden = false; at++; status.textContent = 'Step ' + at + ' of ' + steps.length; }
+      if (at === steps.length) { result.hidden = false; next.hidden = true; status.textContent = 'All ' + steps.length + ' steps shown.'; }
+    });
+  });
+
+  // Copy the "try it" notes as plain text. Nothing is sent anywhere.
+  each('form[data-notes]', function (form) {
+    var status = form.querySelector('.status');
+    form.querySelector('[data-copy]').addEventListener('click', function () {
+      var out = [form.getAttribute('data-notes'), ''];
+      each('[data-note]', function (b) { out.push(b.getAttribute('data-note') + ':', b.value.trim() || '(blank)', ''); }, form);
+      function ok() { status.textContent = 'Copied. Paste it wherever you keep your notes.'; }
+      function fail() { status.textContent = 'Could not copy. Select your notes and copy them by hand.'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.join('\n')).then(ok, fail); else fail();
+    });
+  });
+})();
+</script>
+</body>
+</html>
