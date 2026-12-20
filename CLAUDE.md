@@ -109,7 +109,7 @@ Range, Problem, Artefacts, Sectors and accessibility, Ethos. The decisions and t
 private `FFW Portfolio\handoffs\2026-12-06-portfolio-review.md`. (Was: Hero > Problem > About > Asides >
 Range > Numbers > Case studies > Catalyst stages > Artefacts > Sectors > Ethos > Testimonials > Working
 together > Contact.) The hero lead opens in the first person and names the owner: Forged
-Frameworks is one person and the tools he built, said in the first screen rather than 64% down. Nav order matches: Work first, Catalyst second.
+Frameworks is one person and the tools they built, said in the first screen rather than 64% down. Nav order matches: Work first, Catalyst second.
 
 - **The design panel is its own "Method" section after the work** (since 7 Dec 2026; before that it was
   the hero's right column). **The `.design-panel`** (five method lines drawn from the learning-aide
@@ -155,7 +155,7 @@ Frameworks is one person and the tools he built, said in the first screen rather
   investigations Rise courses. Both are linked from `proposals/ea-change/index.html` (record in the
   private register). If Tiro withdraws, remove those links too.
 
-## Motion maintenance (rewritten for the Sept 2026 two-page site)
+## Motion maintenance (rewritten for the Sept 2026 site, now three pages)
 
 `forge.js` owns all motion on both pages: the `#matrix` rain, the Catalyst terminal replay (index only, in the Catalyst section),
 scroll reveals, stage/role highlighting and the silver-rain page transitions. It runs only while
